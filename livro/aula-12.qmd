@@ -5,6 +5,8 @@ title: "Combinações, aplicações e revisão"
 ::: {.materiais}
 [<i class="bi bi-file-earmark-pdf"></i> Apostila em PDF](materiais/apostila/aula-12.pdf){.mat .mat-pdf target="_blank"}
 [<i class="bi bi-easel"></i> Slides](materiais/slides/aula-11-12.html){.mat .mat-slides target="_blank"}
+[<i class="bi bi-youtube"></i> Apêndice 1](https://www.youtube.com/watch?v=9XiQEE9C7AY){.mat .mat-apx target="_blank"}
+[<i class="bi bi-youtube"></i> Apêndice 2](https://www.youtube.com/watch?v=B1rklASE4n0){.mat .mat-apx target="_blank"}
 :::
 
 ## Escolher um grupo, não preencher posições

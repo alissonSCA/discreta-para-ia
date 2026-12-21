@@ -8,7 +8,7 @@ Bem-vindo(a) ao repositório da disciplina **Matemática Discreta para IA**, do 
 
 **https://alissonsca.github.io/discreta-para-ia/**
 
-O site é um livro-texto on-line: cada uma das 20 aulas é um capítulo, com o texto da apostila, a apostila em PDF e, quando houver, os slides e a videoaula.
+O site é um livro-texto on-line: cada uma das 20 aulas é um capítulo, com o texto da apostila, a apostila em PDF e, quando houver, os slides, a videoaula e os vídeos extras (apêndices).
 
 ## Sobre a disciplina
 

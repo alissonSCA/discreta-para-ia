@@ -5,6 +5,7 @@ title: "Probabilidade em espaços finitos"
 ::: {.materiais}
 [<i class="bi bi-file-earmark-pdf"></i> Apostila em PDF](materiais/apostila/aula-18.pdf){.mat .mat-pdf target="_blank"}
 [<i class="bi bi-easel"></i> Slides](materiais/slides/aula-18.html){.mat .mat-slides target="_blank"}
+[<i class="bi bi-youtube"></i> Apêndice 1](https://www.youtube.com/watch?v=RwehnPihIWo){.mat .mat-apx target="_blank"}
 :::
 
 ## Do conjunto de possibilidades ao sorteio

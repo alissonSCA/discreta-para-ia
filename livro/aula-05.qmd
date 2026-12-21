@@ -5,6 +5,7 @@ title: "Conjuntos, elementos e operações"
 ::: {.materiais}
 [<i class="bi bi-file-earmark-pdf"></i> Apostila em PDF](materiais/apostila/aula-05.pdf){.mat .mat-pdf target="_blank"}
 [<i class="bi bi-easel"></i> Slides](materiais/slides/aula-05.html){.mat .mat-slides target="_blank"}
+[<i class="bi bi-youtube"></i> Apêndice 1](https://www.youtube.com/watch?v=CQWehXgQfgc){.mat .mat-apx target="_blank"}
 :::
 
 ## Quais objetos entram na conta?

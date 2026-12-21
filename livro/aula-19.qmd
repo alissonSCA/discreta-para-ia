@@ -5,6 +5,7 @@ title: "Probabilidade condicional e informação nova"
 ::: {.materiais}
 [<i class="bi bi-file-earmark-pdf"></i> Apostila em PDF](materiais/apostila/aula-19.pdf){.mat .mat-pdf target="_blank"}
 [<i class="bi bi-easel"></i> Slides](materiais/slides/aula-19.html){.mat .mat-slides target="_blank"}
+[<i class="bi bi-youtube"></i> Apêndice 1](https://www.youtube.com/watch?v=-e5Kx_cPzf0){.mat .mat-apx target="_blank"}
 :::
 
 ## Uma informação restringe os resultados possíveis
