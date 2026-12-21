@@ -1,0 +1,67 @@
+project:
+  type: book
+  output-dir: _book
+
+lang: pt-BR
+
+book:
+  title: "Matemática Discreta para Inteligência Artificial"
+  subtitle: "Um livro-texto em 20 aulas, com apostila, slides e videoaulas"
+  author: "Alisson Sampaio de C. Alencar"
+  site-url: https://alissonsca.github.io/discreta-para-ia/
+  repo-url: https://github.com/alissonSCA/discreta-para-ia
+  search: true
+  sidebar:
+    style: floating
+    collapse-level: 1
+  page-navigation: true
+  page-footer:
+    left: "Matemática Discreta para IA · Prof. Alisson Sampaio de C. Alencar · IFCE / UAB"
+  chapters:
+    - index.qmd
+    - part: "Unidade 1: Lógica matemática e álgebra booleana"
+      chapters:
+        - aula-01.qmd
+        - aula-02.qmd
+        - aula-03.qmd
+        - aula-04.qmd
+    - part: "Unidade 2: Conjuntos, relações e funções"
+      chapters:
+        - aula-05.qmd
+        - aula-06.qmd
+        - aula-07.qmd
+        - aula-08.qmd
+    - part: "Unidade 3: Análise combinatória"
+      chapters:
+        - aula-09.qmd
+        - aula-10.qmd
+        - aula-11.qmd
+        - aula-12.qmd
+        - aula-13.qmd
+    - part: "Unidade 4: Grafos e árvores"
+      chapters:
+        - aula-14.qmd
+        - aula-15.qmd
+        - aula-16.qmd
+        - aula-17.qmd
+    - part: "Unidade 5: Probabilidade"
+      chapters:
+        - aula-18.qmd
+        - aula-19.qmd
+        - aula-20.qmd
+    - referencias.qmd
+
+number-sections: true
+number-depth: 1
+crossref:
+  chapters: true
+
+format:
+  html:
+    theme:
+      light: [cosmo, estilo.scss]
+    toc: true
+    toc-title: "Nesta aula"
+    toc-depth: 2
+    link-external-newwindow: true
+    smooth-scroll: true

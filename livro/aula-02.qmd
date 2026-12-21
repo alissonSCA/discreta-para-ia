@@ -1,0 +1,69 @@
+---
+title: "Conectivos e tabelas-verdade"
+---
+
+::: {.materiais}
+[<i class="bi bi-file-earmark-pdf"></i> Apostila em PDF](materiais/apostila/aula-02.pdf){.mat .mat-pdf target="_blank"}
+[<i class="bi bi-easel"></i> Slides](materiais/slides/aula-01-02.html){.mat .mat-slides target="_blank"}
+:::
+
+## Duas afirmações, uma decisão
+
+Retomemos a tabela fictícia da aula anterior. Cada mensagem tem uma única etiqueta registrada neste pequeno exemplo:
+
+| Mensagem | Etiqueta registrada |
+|---|---|
+| M1 | urgente |
+| M2 | rotina |
+| M3 | revisar |
+
+Escrevemos $p$ para “M1 tem a etiqueta urgente” e $q$ para “M2 tem a etiqueta urgente”. São nomes de afirmações completas: pela tabela, $p$ é verdadeira (V) e $q$ é falsa (F). A falsidade de $q$ não impede que ela seja uma proposição. Já “a mensagem $m$ tem a etiqueta urgente”, com $m$ ainda sem mensagem escolhida, continua sendo uma frase aberta: para usar essa frase num teste lógico, primeiro precisamos fixar $m$, por exemplo em M1 ou M2.
+
+Suponha que um filtro de um lote precise verificar duas condições: se M1 tem etiqueta urgente e se M2 tem etiqueta urgente. Podemos perguntar se **ambas** se cumprem ou se **pelo menos uma** se cumpre. As palavras “não”, “e” e “ou” permitem formar novas proposições a partir de $p$ e $q$. Seus valores dependem dos valores das afirmações componentes; não dependem de quantas mensagens existem no mundo.
+
+## O que cada conectivo afirma
+
+A **negação** $\neg p$, lida “não $p$”, troca o valor: é F quando $p$ é V e V quando $p$ é F. No exemplo, $\neg p$ diz “M1 não tem a etiqueta urgente” e é F; $\neg q$ diz “M2 não tem a etiqueta urgente” e é V. A negação aqui se refere à afirmação inteira e ao mesmo registro: não muda M1 para M2 nem afirma uma etiqueta específica no lugar de urgente.
+
+A **conjunção** $p\land q$, lida “$p$ e $q$”, é V somente quando as duas afirmações são V. Se uma delas falhar, a afirmação de que **ambas** valem será F. Com os dados da tabela, “M1 tem etiqueta urgente **e** M2 tem etiqueta urgente” é F, porque a segunda parte é F. Não basta a primeira parte ser verdadeira.
+
+A **disjunção inclusiva** $p\lor q$, lida “$p$ ou $q$”, é V quando pelo menos uma das partes é V. Isso inclui o caso em que **as duas** são V; ela só é F quando ambas são F. Com M1 e M2, $p\lor q$ é V por causa de M1, apesar de M2 ser rotina. Em conversa cotidiana, “ou” às vezes significa “uma opção, mas não as duas”: por exemplo, se um formulário exige escolher exatamente uma de duas opções. Esse é o **ou exclusivo**, que seria F quando ambas fossem V. Nesta aula, o símbolo $\lor$ significa sempre o ou **inclusivo**; quando se quiser excluir o caso de duas condições verdadeiras, isso precisará ser dito expressamente.
+
+Essas leituras podem ser verificadas sem símbolos: para “e”, pergunte “as duas condições foram satisfeitas?”; para “ou” inclusivo, “ao menos uma foi satisfeita?”. Esse cuidado evita marcar F para $p\lor q$ no caso V,V só porque a palavra “ou” apareceu.
+
+## Quatro linhas que cobrem os casos
+
+Uma **tabela-verdade** organiza os valores de uma expressão para cada possibilidade de V ou F das proposições de entrada. Para duas entradas $p$ e $q$, as possibilidades são V,V; V,F; F,V; F,F. Primeiro escrevemos essas quatro linhas; depois aplicamos a regra de cada conectivo. Na coluna $\neg p$, por exemplo, basta inverter o valor da primeira coluna em cada linha.
+
+| $p$ | $q$ | $\neg p$ | $p\land q$ | $p\lor q$ |
+|:---:|:---:|:---:|:---:|:---:|
+| V | V | F | V | V |
+| V | F | F | F | V |
+| F | V | V | F | V |
+| F | F | V | F | F |
+
+Na primeira linha, $p$ e $q$ são V: “não $p$” é F, “$p$ e $q$” é V porque as duas valem, e “$p$ ou $q$” também é V porque pelo menos uma vale. A linha V,V é justamente a que distingue o ou inclusivo do exclusivo. Na segunda linha, $p$ é V e $q$ é F: a negação de $p$ é F, a conjunção é F porque $q$ falha, e a disjunção é V porque $p$ basta. **Esta é a única linha da tabela que descreve os valores efetivamente encontrados para M1 e M2 acima.**
+
+Na terceira linha, $p$ é F e $q$ é V: “não $p$” é V, a conjunção é F porque $p$ falha, e a disjunção é V porque $q$ basta. Na quarta, ambas são F: “não $p$” é V, mas nem ambas nem pelo menos uma são verdadeiras; por isso $p\land q$ e $p\lor q$ são F. Uma checagem rápida é observar que $p\land q$ tem apenas uma linha V, enquanto $p\lor q$ tem apenas uma linha F.
+
+As quatro linhas são **atribuições hipotéticas de valores**, usadas para examinar a regra em todos os casos, e não quatro mensagens da tabela M1–M3, quatro observações ou quatro resultados igualmente frequentes. Para os enunciados fixos “M1 é urgente” e “M2 é urgente”, só V,F é o caso observado no exemplo. Se as etiquetas desses registros fossem outras, o cálculo da regra ainda funcionaria nas outras linhas. Uma tabela-verdade não informa quantas vezes cada combinação acontece em mensagens reais, nem permite concluir probabilidades sem dados e hipóteses adicionais.
+
+Podemos usar a linha V,F para decidir sobre o lote fictício: uma regra que só libera o lote quando $p\land q$ é V não o libera; uma regra que o libera quando $p\lor q$ é V o libera. A tabela explica o **sentido** das regras, não mede se qualquer filtro real é bom. A unidade de lógica da ementa institucional inclui operadores lógicos e tabelas-verdade (*Matemática Discreta para IA*, `discreta_ementa.pdf`, p. 1); as mensagens e regras aqui são exemplos criados para esta aula.
+
+## Fixação — resolva no caderno
+
+**Lista formativa (27 min de tentativa e 5 min de conferência, dentro do bloco).** Use a tabela fictícia M1–M3 das notas quando o item mencionar mensagens. Explique seus valores, não apenas escreva V/F. Todos os itens podem ser resolvidos no papel.
+
+1. Com $p$: “M1 tem a etiqueta urgente” e $q$: “M2 tem a etiqueta urgente”, traduza para frases completas $\neg p$, $\neg q$, $p\land q$ e $p\lor q$. Para cada uma, dê o valor segundo a tabela de mensagens e explique em uma frase. Indique o sentido adotado para “ou”.
+2. Complete a tabela abaixo, considerando $p$ e $q$ como proposições cujos valores podem variar entre as linhas. Depois justifique **cada linha** dizendo por que a negação, o “e” e o “ou” receberam seus valores.
+
+   | $p$ | $q$ | $\neg p$ | $p\land q$ | $p\lor q$ |
+   |:---:|:---:|:---:|:---:|:---:|
+   | V | V | ? | ? | ? |
+   | V | F | ? | ? | ? |
+   | F | V | ? | ? | ? |
+   | F | F | ? | ? | ? |
+
+3. Um lote fictício passa pela regra A se **as duas** condições forem satisfeitas: “M1 tem etiqueta urgente” e “M2 tem etiqueta urgente”. Passa pela regra B se **pelo menos uma** delas for satisfeita. Escreva A e B com $p,q$ e um conectivo cada. O lote passa por A? E por B? Justifique com a linha adequada da tabela-verdade.
+4. Uma pessoa afirma: “Na linha $p=\mathrm V, q=\mathrm V$, $p\lor q$ é F porque ‘ou’ quer dizer escolher só uma das opções.” A conclusão está correta para o símbolo $\lor$ desta aula? Qual seria o valor na leitura **exclusiva** descrita nas notas? Explique a diferença sem precisar criar outro símbolo.
+5. A tabela-verdade de duas proposições tem quatro linhas, mas a tabela M1–M3 tem apenas três registros. Podemos concluir que cada combinação de $p,q$ ocorreu uma vez ou que as quatro combinações são igualmente frequentes em mensagens reais? Identifique qual linha corresponde às afirmações fixas sobre M1 e M2 e explique o papel das outras três linhas.

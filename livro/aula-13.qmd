@@ -1,0 +1,90 @@
+---
+title: "Guia de estudo: revisão para a Prova 1"
+---
+
+::: {.materiais}
+[<i class="bi bi-file-earmark-pdf"></i> Apostila em PDF](materiais/apostila/aula-13.pdf){.mat .mat-pdf target="_blank"}
+:::
+
+Este capítulo reúne as ideias das Aulas 9 a 12 para você estudar no seu ritmo antes da Prova 1, que é presencial, individual e trata de análise combinatória. Leia uma seção, refaça as contas dos exemplos no caderno e só depois tente os exercícios. Todos os objetos e regras são inventados. Papel basta, e uma calculadora comum é opcional.
+
+## 1. Antes da fórmula, descreva um resultado
+
+O erro mais comum em contagem não está na conta: está em não saber o que se está contando. Escreva **um resultado completo** antes de calcular. Depois responda a quatro perguntas:
+
+1. São **casos alternativos** ou **etapas** de um mesmo resultado?
+2. Trocar a ordem muda o resultado?
+3. Um objeto pode ser usado de novo?
+4. Alguma regra proíbe parte dos resultados?
+
+| Situação | Conta |
+|---|---|
+| Casos alternativos, sem repetição entre eles | somar |
+| Etapas, com o mesmo número de opções em cada ramo | multiplicar |
+| Etapas, com opções diferentes conforme o ramo | contar cada ramo e somar |
+| Todos os $n$ objetos em fila | $n!$ |
+| $k$ dos $n$ objetos em posições, sem repetir | $A(n,k)=n!/(n-k)!$ |
+| Grupo de $k$ dos $n$ objetos, sem ordem e sem repetir | $\binom nk=n!/[k!(n-k)!]$ |
+
+## 2. Somar ou multiplicar
+
+Somamos quando cada resultado pertence a exatamente um dos casos. Se os casos têm elementos em comum, a soma conta esses elementos duas vezes, e é preciso descontar: $|A\cup B|=|A|+|B|-|A\cap B|$.
+
+Multiplicamos quando o resultado só fica pronto depois de várias escolhas, e cada escolha tem a mesma quantidade de opções em todos os ramos.
+
+::: {.callout-tip title="Exemplo resolvido"}
+Um teste de modelo é descrito por um tamanho de lote, entre 16, 32 e 64, e por uma taxa, entre baixa e alta. Um resultado completo é um par, como (32, alta). São duas etapas, e toda taxa combina com todo tamanho: $3\cdot2=6$ testes. Se a taxa alta só puder ser usada com o lote 16, os ramos ficam diferentes: o lote 16 tem 2 opções, o 32 tem 1 e o 64 tem 1. Agora somamos os ramos: $2+1+1=4$ testes.
+:::
+
+::: {.callout-warning title="Atenção"}
+Quando a segunda escolha depende da primeira, não multiplique direto. O produto incluiria resultados proibidos.
+:::
+
+## 3. Fila completa: permutação
+
+Para pôr $n$ objetos distintos em fila, usando todos uma vez, há $n$ opções para a primeira posição, $n-1$ para a segunda, até sobrar uma. O total é $n!=n(n-1)\cdots2\cdot1$. Por convenção, $0!=1$: existe uma única fila vazia.
+
+::: {.callout-tip title="Exemplo resolvido"}
+Seis músicas distintas serão tocadas em sequência, cada uma uma vez. Qualquer ordem vale. São $6!=6\cdot5\cdot4\cdot3\cdot2\cdot1=720$ sequências. Se a primeira música já estiver decidida, sobram cinco para as outras posições: $5!=120$ sequências.
+:::
+
+Uma restrição reduz a lista de resultados admitidos. Nesse caso, volte às etapas ou liste os casos, em vez de aplicar $n!$ direto.
+
+## 4. Só algumas posições: arranjo
+
+Se apenas $k$ dos $n$ objetos ocupam posições diferentes, paramos o produto depois de $k$ fatores: $A(n,k)=n(n-1)\cdots(n-k+1)$, que é o mesmo que $n!/(n-k)!$.
+
+::: {.callout-tip title="Exemplo resolvido"}
+Oito equipes disputam ouro e prata, sem empate. Um resultado é um par ordenado (ouro, prata). São $A(8,2)=8\cdot7=56$ resultados. Pela fórmula, $8!/6!=56$. Não multiplicamos por 6, 5 e assim por diante, porque só há duas posições.
+:::
+
+## 5. Só o grupo: combinação
+
+Quando ninguém tem primeiro ou segundo lugar, as várias ordens de um mesmo grupo são um resultado só. Cada grupo de $k$ objetos aparece $k!$ vezes entre os arranjos. Por isso dividimos: $\binom nk=A(n,k)/k!$.
+
+::: {.callout-tip title="Exemplo resolvido"}
+Das mesmas oito equipes, duas serão sorteadas para um amistoso, sem mando de campo. Um resultado é um grupo de duas equipes. O arranjo dá 56 pares ordenados, e cada grupo aparece em $2!=2$ deles. São $56/2=28$ grupos, isto é, $\binom82=28$.
+:::
+
+::: {.callout-warning title="Atenção"}
+A palavra “escolher” não decide a fórmula. Pergunte se trocar a ordem muda o resultado. Ranking, senha e pódio têm ordem. Comissão, dupla e conjunto de atributos não têm.
+:::
+
+## 6. Grupo com condição
+
+Se o grupo precisa obedecer a uma regra, separe em casos que não se cruzam e conte cada um.
+
+::: {.callout-tip title="Exemplo resolvido"}
+De oito atributos, dois são de texto e seis são numéricos. Queremos um grupo de três com **exatamente dois** numéricos. Escolhemos dois entre os seis numéricos, $\binom62=15$, e um entre os dois de texto, $\binom21=2$. Toda escolha combina com toda escolha: $15\cdot2=30$ grupos.
+:::
+
+## Fixação — resolva no caderno
+
+Em cada item, escreva um resultado completo e diga se a ordem e a repetição importam. A conta sem justificativa vale pouco para o estudo.
+
+1. Um formulário pode ser enviado pelo site, com 4 modelos disponíveis, ou pelo aplicativo, com 3 modelos próprios. O nome do canal faz parte do envio. Quantos envios diferentes são possíveis? Por que a soma vale aqui?
+2. Um experimento usa um de 3 algoritmos, um de 4 tamanhos de amostra e um de 2 critérios de avaliação. Todas as combinações são permitidas. Quantos experimentos há? E se o primeiro algoritmo só aceitar um dos critérios?
+3. Sete livros distintos serão postos lado a lado em uma prateleira. Quantas ordens há? Em quantas delas um livro escolhido antes, o livro A, fica na ponta esquerda?
+4. De nove candidatos, serão escolhidos presidente, vice e tesoureiro, sem acumular cargos. Quantas chapas existem? E quantas comissões de três pessoas, sem cargos? Que número liga as duas respostas?
+5. Uma senha tem três posições, e cada posição recebe uma das letras X, Y, Z ou W. Quantas senhas existem se a letra puder se repetir? E se não puder? Em qual dos casos o arranjo serve?
+6. Calcule $\binom70$, $\binom77$ e $\binom71$ e explique cada valor sem usar a fórmula.

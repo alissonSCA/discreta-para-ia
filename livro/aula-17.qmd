@@ -1,0 +1,86 @@
+---
+title: "Oficina síncrona: busca, árvores e revisão"
+---
+
+::: {.materiais}
+[<i class="bi bi-file-earmark-pdf"></i> Apostila em PDF](materiais/apostila/aula-17.pdf){.mat .mat-pdf target="_blank"}
+:::
+
+## Situação 1 — Do registro das ligações ao caminho
+
+Uma equipe desenhou um esquema **fictício** para organizar estados de cartões de teste: I (início), C (conferência), R (revisão), F (finalização) e P (pendente). É o mesmo esquema das aulas 14–16. Não há setas nem pesos nas ligações. Seu grafo finito, simples e não orientado é
+
+$$
+G=(V,E),\qquad V=\{I,C,R,F,P\},\qquad
+E=\{\{I,C\},\{I,R\},\{C,R\},\{C,F\}\}.
+$$
+
+As letras são vértices; cada par entre chaves internas é **uma** aresta sem direção. P pertence a $V$, embora não esteja em nenhuma aresta. **Tente antes de comparar:** escreva os vizinhos de cada vértice e uma sequência simples que vá de R a F. Confira cada par consecutivo com $E$, em vez de confiar na posição das letras no desenho.
+
+| Vértice | Vizinhos em ordem alfabética |
+|---|---|
+| C | F, I, R |
+| F | C |
+| I | C, R |
+| P | nenhum |
+| R | C, I |
+
+A lista repete uma ligação nas linhas de suas duas extremidades: C cita F e F cita C, mas isso continua sendo uma só aresta. R,C,F é um **caminho simples** de R a F: as arestas R–C e C–F existem e não repetimos vértices. O comprimento é **2 arestas**, não três nomes. R,I,C,F também é simples, mas tem comprimento 3; R,F não é caminho, porque não há aresta R–F. Um caminho encontrado não é necessariamente o mais curto. Como todo caminho que termina em F vindo de outro vértice precisa passar por C, e R–C existe, R,C,F já usa o menor número possível de arestas de R a F. P não é alcançável a partir de R: não há ligação que chegue a P.
+
+## Situação 2 — A mesma rede, duas maneiras de procurar
+
+Para comparar buscas em $G$, fixamos a **ordem alfabética dos vizinhos em cada linha da tabela**. Na busca em largura, marcamos o ponto de partida ao colocá-lo na fila e marcamos cada novo vizinho **ao enfileirá-lo**. Retiramos sempre o primeiro da fila (frente à esquerda) e não enfileiramos de novo quem já foi marcado. Atribuímos a cada novo vizinho um predecessor: o vértice que o descobriu. **Tente:** partindo de I, anote a fila após retirar I e depois de examinar C; só então compare com o registro completo.
+
+| Vértice retirado | Novos marcados ao enfileirar | Fila ao fim do exame | Predecessores novos |
+|---|---|---|---|
+| início | I | [I] | I: nenhum |
+| I | C, R | [C,R] | C←I; R←I |
+| C | F | [R,F] | F←C |
+| R | nenhum | [F] | — |
+| F | nenhum | [] | — |
+
+A ordem de **retirada para exame** é I,C,R,F. P não aparece, pois está isolado. Para chegar a F, os predecessores dão F←C←I; lendo ao contrário, temos I,C,F, comprimento 2. A fila põe primeiro os vértices a uma aresta de I e depois aqueles descobertos a partir deles. Neste grafo sem pesos, a largura fornece um caminho com o menor número de arestas; para F, não existe uma aresta direta I–F que permitisse comprimento 1.
+
+Na busca em profundidade, a convenção é outra: **marcamos só ao entrar** num vértice, seguimos imediatamente o primeiro vizinho ainda não marcado em ordem alfabética e, quando não houver opção nova, recuamos na **pilha de vértices ativos**. Não colocamos previamente todos os vizinhos de I numa pilha nem marcamos R só por tê-lo visto na linha de I. **Tente:** de I entre em C e decida se o próximo é F ou R; continue até não restar vizinho novo. A pilha evolui [I], [I,C], [I,C,F], [I,C] após voltar de F, [I,C,R], [I,C] após voltar de R, [I] e []. A ordem de **entrada** é I,C,F,R; os predecessores são C←I, F←C e R←C. Assim, a profundidade registra I,C,R até R, com 2 arestas, enquanto a largura registra I,R, com 1. A profundidade encontra R, mas não garante o menor comprimento. Não misture ordem de entrada da profundidade com ordem de retirada da largura nem com a ordem de retorno da pilha.
+
+## Situação 3 — Conexão e ciclo, não apenas uma conta
+
+Em $G$, as arestas I–C, C–R e I–R fecham o ciclo I,C,R,I. P está isolado, então também falta conexão: por exemplo, não há caminho de P a F. **Tente:** $G$ tem cinco vértices e quatro arestas; por que a igualdade $|E|=|V|-1$ não o transforma numa árvore? Porque uma **árvore** nesta aula é um grafo simples não orientado **conexo e sem ciclos**. A igualdade é propriedade de árvores finitas não vazias, mas não substitui esses dois testes.
+
+Se retirarmos de $G$ a aresta I–R **e também** o vértice isolado P, obtemos
+
+$$
+T=(V_T,E_T),\quad V_T=\{I,C,R,F\},\quad E_T=\{\{I,C\},\{C,R\},\{C,F\}\}.
+$$
+
+De cada ponta I, R ou F chegamos às outras passando por C; portanto T é conexo. Como cada ponta só se liga a C, não há outra ligação para fechar um ciclo. T é árvore e $|E_T|=3=4-1$. Seu único caminho simples de R a I é R,C,I, de comprimento 2: ir primeiro a F obrigaria a voltar a C, repetindo vértice. Se retirássemos só I–R de $G$ e mantivéssemos P, a volta desapareceria, mas P continuaria sem caminho até os demais. Contar arestas serve para conferir a estrutura já verificada, não para dispensar o exame das ligações.
+
+## Situação 4 — Ler uma decisão e contar rotas
+
+Outra estrutura da aula 16 é uma **regra inventada**, e não um classificador treinado. Para cada registro, $u$ responde “tem marca urgente?” e $p$ responde “tem pedido explícito?”, sempre com valor sim ou não. Começamos no nó interno da raiz, $u?$; cada resposta leva a um nó interno $p?$, que leva a uma folha com a saída:
+
+```text
+                         [u?]
+                       sim/  \não
+                     [p?]   [p?]
+                 sim/ \não sim/ \não
+          [priorizar] [revisar] [analisar] [aguardar]
+```
+
+**Tente:** para $u=\text{não}$ e $p=\text{sim}$, siga as respostas desde a raiz e identifique a folha. O percurso é não, sim → analisar, atravessando duas arestas. Os outros percursos são sim, sim → priorizar; sim, não → revisar; não, não → aguardar. Cada teste $p?$ tem um ramo para cada resposta, por isso qualquer par de respostas definido chega a exatamente uma folha. Há três nós internos (a raiz e os dois testes $p?$), quatro folhas e seis arestas. Podemos conferir a contagem das folhas sem probabilidade: há duas escolhas para a resposta de $u$, e, em **cada** uma dessas escolhas, duas para $p$; os pares distintos são $(\text{sim},\text{sim})$, $(\text{sim},\text{não})$, $(\text{não},\text{sim})$, $(\text{não},\text{não})$, total $2\cdot2=4$. Quatro rotas não significam quatro mensagens observadas ou quatro resultados igualmente frequentes. Se faltasse o ramo $p=\text{não}$ após $u=\text{não}$, o último par ficaria sem saída, ainda que o desenho restante não tivesse ciclos. A árvore de decisão tem testes e saídas; ela não é o grafo $G$ dos estados dos cartões.
+
+Esta oficina retoma os tópicos de vértices, arestas, caminhos, árvores, árvores de decisão e busca da Unidade IV da ementa institucional (*Matemática Discreta para IA*, `discreta_ementa.pdf`, p. 2). A contagem acima é de possibilidades de resposta, não de chances; espaços amostrais e probabilidades começam na aula 18. Para todas as tentativas bastam papel e, se desejado, calculadora comum.
+
+## Fixação — resolva no caderno
+
+**Folha formativa da oficina: 27 min de tentativa e 8 min de devolutiva dentro do encontro.** Use papel. Todos os grafos de estados abaixo são finitos, simples, não orientados e sem pesos; todas as situações são fictícias. Para os itens 1–4, tome $G$ com $V=\{I,C,R,F,P\}$ e $E=\{\{I,C\},\{I,R\},\{C,R\},\{C,F\}\}$. Nas buscas, use **sempre** vizinhos em ordem alfabética: C: F,I,R; F: C; I: C,R; P: nenhum; R: C,I. Explique os passos; não é necessária programação.
+
+1. Reconstrua a lista de adjacência completa de G, inclusive P. Verifique se F,C,R,I é caminho simples de F a I, indicando as arestas e o comprimento. Compare com F,C,I: qual dos dois usa menos arestas? É possível ir de F a P por um caminho? Justifique.
+
+2. Faça a **busca em largura a partir de I**: marque I ao enfileirar; ao retirar o primeiro da fila, examine os vizinhos na ordem indicada e marque/enfileire imediatamente os que ainda não foram descobertos. Registre a fila inicial e, para cada retirada, novos marcados, fila restante (frente à esquerda) e predecessores atribuídos. Escreva a ordem de retirada e o caminho dado pelos predecessores até R e até F, com comprimentos. Por que o caminho encontrado até F tem o menor número de arestas?
+
+3. Faça a **busca em profundidade a partir de I**: marque ao entrar, siga imediatamente o primeiro vizinho ainda não marcado, e, se não houver, volte ao anterior e continue sua lista. Registre ordem de entrada, predecessores de C, F e R e pilha de vértices ativos desde a entrada em I até a entrada em R, incluindo o recuo de F. Compare seu caminho até R com o do item 2. Qual busca encontrou o caminho mais curto nesse caso? Não marque todos os vizinhos de I antecipadamente.
+
+4. Considere $T$ obtida de G ao retirar **a aresta I–R e o vértice P**. Escreva $V_T$ e $E_T$, decida se T é árvore justificando conexão e ausência de ciclos e dê o único caminho simples de I a R com seu comprimento. Em contraste, G satisfaz $|E|=|V|-1$? Por que isso não basta para chamar G de árvore? O que ocorre se retirarmos I–R, mas mantivermos P?
+
+5. Na regra fictícia da situação 4, a raiz testa $u?$. Tanto o ramo u=sim quanto o ramo u=não chegam a um teste $p?$. Após u=sim, p=sim leva a **priorizar** e p=não a **revisar**; após u=não, p=sim leva a **analisar** e p=não a **aguardar**. Complete uma tabela com as quatro combinações de u e p, a rota de respostas e a folha alcançada. Para u=não, p=sim, qual o comprimento da rota? Conte nós internos, folhas e arestas da árvore completa; justifique por enumeração ou por escolhas sucessivas por que há quatro rotas, sem usar probabilidades. Se o ramo p=não após u=não for apagado, qual combinação fica sem resposta? Essa tabela mostra a precisão de um modelo treinado?

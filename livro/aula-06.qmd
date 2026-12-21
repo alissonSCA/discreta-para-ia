@@ -1,0 +1,72 @@
+---
+title: "Produto cartesiano e relações"
+---
+
+::: {.materiais}
+[<i class="bi bi-file-earmark-pdf"></i> Apostila em PDF](materiais/apostila/aula-06.pdf){.mat .mat-pdf target="_blank"}
+:::
+
+## Duas posições, duas perguntas
+
+Na aula anterior, trabalhamos com quatro mensagens **fictícias**: $U=\{\mathrm{M1},\mathrm{M2},\mathrm{M3},\mathrm{M4}\}$. O conjunto $A=\{\mathrm{M1},\mathrm{M2}\}$ contém as urgentes e $B=\{\mathrm{M1},\mathrm{M3}\}$ contém as que têm pedido explícito de análise. Cada identificador é uma mensagem; $\mathrm{M1}\in A$ é uma afirmação sobre um elemento, enquanto $A\subseteq U$ compara dois conjuntos. Agora podemos registrar duas escolhas **em posições diferentes**: uma mensagem e uma categoria, por exemplo.
+
+Um **par ordenado** $(a,b)$ tem primeira posição $a$ e segunda posição $b$. Em geral, $(a,b)\ne(b,a)$: mudar a posição muda o registro. A igualdade de pares exige igualdade em cada posição: $(a,b)=(c,d)$ exatamente quando $a=c$ **e** $b=d$. As chaves $\{a,b\}$ formam um conjunto, no qual a ordem de escrita não altera os elementos; os parênteses de $(a,b)$ indicam um par ordenado. Essas escritas não são intercambiáveis.
+
+Para enxergar todas as possibilidades, tomemos primeiro $D=\{\mathrm{M1},\mathrm{M2}\}$ e $C=\{\text{urgente},\text{rotina},\text{revisar}\}$. O **produto cartesiano** $D\times C$ reúne todos os pares cuja primeira posição vem de $D$ e cuja segunda vem de $C$:
+
+$$
+D\times C=\{(\mathrm{M1},\text{urgente}),(\mathrm{M1},\text{rotina}),(\mathrm{M1},\text{revisar}),
+(\mathrm{M2},\text{urgente}),(\mathrm{M2},\text{rotina}),(\mathrm{M2},\text{revisar})\}.
+$$
+
+A listagem não afirma que M1 seja de rotina. Ela mostra **pares possíveis pela posição**, antes de consultar as etiquetas dos dados. Podemos conferi-la com duas linhas, uma por mensagem, e três colunas, uma por categoria: cada célula representa o par formado pelo nome da linha e pelo nome da coluna. Assim, $(\mathrm{M1},\text{rotina})\in D\times C$, mesmo que essa combinação não descreva a etiqueta observada de M1. Já $(\text{rotina},\mathrm{M1})\notin D\times C$, pois “rotina” não é uma mensagem de $D$ e M1 não é uma categoria de $C$. A primeira posição não pode ser trocada pela segunda.
+
+Há duas escolhas para preencher a primeira posição e, para **cada** uma delas, três escolhas para a segunda. As duas linhas têm três células cada, sem repetir pares entre linhas: $|D\times C|=3+3=2\cdot3=6$. Para conjuntos finitos $X$ e $Y$, o mesmo raciocínio dá $|X\times Y|=|X|\,|Y|$: cada um dos $|X|$ elementos abre uma linha com $|Y|$ pares. Se um dos conjuntos for vazio, não se forma nenhum par; o produto tem zero elementos, como indica a mesma expressão. Essa contagem não diz quantos pares são verdadeiros para uma tabela de registros: ela conta todas as combinações permitidas pelos dois conjuntos.
+
+## Uma relação seleciona alguns pares
+
+Voltemos às quatro mensagens de $U$. Cada uma tem exatamente **uma** etiqueta na tabela fictícia abaixo; “pedido?” é outro campo, que não altera a etiqueta.
+
+| Mensagem | Etiqueta | Pedido? |
+|---|---|:---:|
+| M1 | urgente | sim |
+| M2 | urgente | não |
+| M3 | rotina | sim |
+| M4 | revisar | não |
+
+Com $C=\{\text{urgente},\text{rotina},\text{revisar}\}$, o produto $U\times C$ tem $4\cdot3=12$ pares possíveis. A relação “a mensagem tem esta etiqueta” seleciona somente quatro:
+
+$$
+R=\{(\mathrm{M1},\text{urgente}),(\mathrm{M2},\text{urgente}),
+(\mathrm{M3},\text{rotina}),(\mathrm{M4},\text{revisar})\}\subseteq U\times C.
+$$
+
+Uma **relação de $X$ em $Y$** é qualquer subconjunto de $X\times Y$; para perguntar se $(x,y)$ pertence a ela, escrevemos $(x,y)\in R$. Aqui $(\mathrm{M3},\text{rotina})\in R$, mas $(\mathrm{M3},\text{urgente})\notin R$, apesar de os dois pares pertencerem a $U\times C$. Podemos marcar na tabela de pares “sim” para os quatro pares de $R$ e “não” para os outros oito. Assim, $R\subseteq U\times C$ compara dois **conjuntos de pares**; não significa que $\mathrm{M3}\subseteq R$, nem que $\mathrm{M3}\in R$: o elemento registrado na relação é o par inteiro.
+
+Uma relação não precisa atribuir exatamente uma categoria a cada mensagem. Por exemplo, uma equipe poderia criar uma relação fictícia de **categorias sugeridas para revisão**, $S=\{(\mathrm{M1},\text{urgente}),(\mathrm{M1},\text{revisar}),(\mathrm{M2},\text{urgente})\}\subseteq U\times C$. M1 aparece em dois pares, e M3 e M4 não aparecem em nenhum. Isso é permitido pela definição de relação: selecionamos pares do produto sem impor uma quantidade por linha. É apenas uma sugestão inventada, não uma saída medida de modelo. Na aula 07 veremos a condição adicional que caracteriza uma função; não devemos aplicá-la a toda relação de antemão.
+
+## Relações entre elementos do mesmo conjunto
+
+Quando as duas posições vêm de um mesmo conjunto $X$, uma relação $T\subseteq X\times X$ pode descrever, por exemplo, quais registros estão ligados a quais outros. Não interpretamos a posição de entrada como “etiqueta”: as duas posições são do mesmo tipo, mas a ordem ainda importa. Use $X=\{a,b,c\}$ nos desenhos a seguir; represente $(a,b)$ por uma seta de $a$ para $b$, e $(a,a)$ por uma volta em $a$. A seta é apenas um modo de conferir quais pares foram listados.
+
+Uma relação é **reflexiva em $X$** quando cada elemento de $X$ se relaciona consigo: para todo $x\in X$, $(x,x)\in T$. Por exemplo, a relação $I=\{(a,a),(b,b),(c,c)\}$ é reflexiva: as três voltas estão presentes. A relação $K=\{(a,b),(b,a)\}$ não é reflexiva, pois falta $(a,a)$ (e também faltam as outras voltas). Ter uma seta saindo de $a$ não substitui a volta em $a$.
+
+Uma relação é **simétrica** quando toda seta tem sua volta no sentido contrário: para todos $x,y\in X$, se $(x,y)\in T$, então $(y,x)\in T$. $K$ é simétrica: $(a,b)$ vem acompanhado de $(b,a)$, e vice-versa. A relação $Q=\{(a,b),(b,c),(a,c)\}$ não é simétrica: $(a,b)\in Q$, mas $(b,a)\notin Q$. Uma volta $(x,x)$, se existir, já é seu próprio par invertido.
+
+Uma relação é **transitiva** quando duas setas que podem ser percorridas em sequência exigem a seta direta: para todos $x,y,z\in X$, se $(x,y)\in T$ e $(y,z)\in T$, então $(x,z)\in T$. Em $Q$, as únicas duas setas distintas que se encaixam ponta com início são $(a,b)$ e $(b,c)$; a direta $(a,c)$ está presente. As setas que partem de $a$ não têm antecessora em $Q$, e as que chegam a $c$ não têm sucessora. Portanto $Q$ é transitiva, embora não seja reflexiva (não há voltas) nem simétrica. Em $K$, as setas $(a,b)$ e $(b,a)$ se encadeiam, mas $(a,a)\notin K$; isso basta para concluir que $K$ **não** é transitiva. Para confirmar que $I$ é transitiva, observe que duas setas de $I$ só se encadeiam quando ambas são a mesma volta $(x,x)$, cuja seta direta já está em $I$. Assim, cada propriedade exige uma pergunta diferente sobre os pares, não um julgamento pela aparência do desenho.
+
+A ementa institucional inclui relações e funções discretas na unidade de conjuntos (*Matemática Discreta para IA*, `discreta_ementa.pdf`, p. 1). As tabelas, conjuntos e setas desta aula são exemplos didáticos originais. *Fundamentos de Matemática Elementar*, volume 1, foi indicado como referência de nível inicial, mas não foi consultado para este texto.
+
+## Fixação — resolva no caderno
+
+**Lista formativa: 24 min de tentativa e 5 min de checagem dentro da aula.** Todos os dados abaixo são fictícios. Use papel; não é necessário software. Em cada classificação de propriedade, mostre os pares relevantes ou um contraexemplo.
+
+1. Sejam $P=\{\mathrm{R1},\mathrm{R2}\}$ registros e $C=\{\text{urgente},\text{rotina}\}$ categorias. Liste **todos** os pares de $P\times C$ e dê sua cardinalidade. Entre $(\mathrm{R1},\text{rotina})$, $(\text{rotina},\mathrm{R1})$ e $(\mathrm{R2},\text{revisar})$, quais pertencem a $P\times C$? Justifique pelas posições.
+
+2. Ainda com $P$ e $C$ do item 1, R1 recebeu a etiqueta urgente e R2 recebeu a etiqueta rotina, uma por registro. Escreva a relação $H\subseteq P\times C$ “recebeu esta etiqueta” e marque numa tabela de duas linhas (R1, R2) por duas colunas (urgente, rotina) os pares que pertencem a $H$. $(\mathrm{R1},\text{rotina})$ pertence a $P\times C$? E a $H$? Explique a diferença e compare $|H|$ com $|P\times C|$.
+
+3. Sejam $E=\{0,1,2\}$ e $F=\{x,y\}$. Escreva $E\times F$ por completo, calcule $|E\times F|$ e explique a contagem por linhas. Uma relação $J=\{(0,x),(0,y),(2,x)\}$ é válida de $E$ em $F$? Verifique se $(1,y)\in J$, se $0\in J$ e se $J\subseteq E\times F$, sem confundir elemento com conjunto de pares.
+
+4. Sobre $X=\{a,b,c\}$, considere $T=\{(a,a),(b,b),(c,c),(a,b)\}$ e $K=\{(a,b),(b,a)\}$. Para **cada** relação, diga se é reflexiva, simétrica e transitiva em X. Justifique os três testes usando os pares listados; quando uma propriedade falhar, indique um par exigido que está ausente.
+
+5. Sobre $X=\{a,b,c\}$, considere $Q=\{(a,b),(b,c),(a,c)\}$. Q é reflexiva? Simétrica? Transitiva? Para a transitividade, examine os pares que podem ser encadeados e explique por que não há outros encadeamentos. Depois, para $V=\{(a,b),(b,c)\}\subseteq X\times X$, apresente um contraexemplo à transitividade. Aponte por que a ausência de pares iniciados em $c$ não é, por si só, um contraexemplo à transitividade de Q.

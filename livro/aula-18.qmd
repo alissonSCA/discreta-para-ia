@@ -1,0 +1,78 @@
+---
+title: "Probabilidade em espaços finitos"
+---
+
+::: {.materiais}
+[<i class="bi bi-file-earmark-pdf"></i> Apostila em PDF](materiais/apostila/aula-18.pdf){.mat .mat-pdf target="_blank"}
+[<i class="bi bi-easel"></i> Slides](materiais/slides/aula-18.html){.mat .mat-slides target="_blank"}
+:::
+
+## Do conjunto de possibilidades ao sorteio
+
+Considere seis cartões **fictícios**, preparados para testar uma organização de mensagens. Cada cartão tem um identificador e uma única etiqueta: U1, U2 e U3 são urgentes; R1 e R2 são de rotina; V1 é para revisar. Misturamos os seis cartões e sorteamos **um cartão**, de modo que cada cartão tenha a mesma chance de sair. O conjunto de resultados possíveis, chamado **espaço amostral**, é
+
+$$
+S=\{\mathrm{U1},\mathrm{U2},\mathrm{U3},\mathrm{R1},\mathrm{R2},\mathrm{V1}\},\qquad |S|=6.
+$$
+
+Um resultado elementar é um cartão identificado, não uma etiqueta. U1 e U2 contam como dois resultados mesmo tendo a mesma etiqueta. Um **evento** é um subconjunto de S: ele ocorre quando o cartão sorteado pertence a esse subconjunto. Se A significa “saiu um urgente”, então $A=\{\mathrm{U1},\mathrm{U2},\mathrm{U3}\}$. A escrita $\mathrm{U1}\in A$ trata de um resultado; $A\subseteq S$ compara dois conjuntos. A cardinalidade $|A|=3$ conta cartões favoráveis.
+
+Neste experimento, os seis resultados elementares são **equiprováveis**: cada um tem chance $1/6$. A probabilidade do evento é, portanto,
+
+$$
+P(A)=\frac{|A|}{|S|}=\frac36=\frac12.
+$$
+
+Em geral, $P(E)=|E|/|S|$ vale quando **S é finito e não vazio e todos os resultados elementares de S têm a mesma chance**. Se os cartões fossem retirados por um mecanismo que favorecesse alguns identificadores, contar os favoráveis e dividir por seis não bastaria para conhecer a probabilidade. Da mesma forma, neste sorteio uniforme de cartões a chance de “urgente” é $3/6$, a de “rotina” é $2/6$ e a de “revisar” é $1/6$: uniformidade dos cartões **não** torna uniformes as três etiquetas. Sortear primeiro uma das três etiquetas com chances iguais seria outro experimento, não uma descrição alternativa deste.
+
+Como todo evento E é um subconjunto de S, temos $0\leq |E|\leq |S|$. Dividir essa desigualdade pelo número positivo $|S|$ dá $0\leq P(E)\leq1$. O evento impossível $\varnothing$ tem probabilidade $0/6=0$, e o evento certo S tem probabilidade $6/6=1$. A fração $1/2$ acima descreve somente a regra deste sorteio inventado: não mede a proporção de mensagens urgentes em uma turma ou empresa e não é a confiança atribuída por um classificador a uma mensagem real.
+
+## O que falta e o que se sobrepõe
+
+O **complemento** de A, indicado por $A^c=S\setminus A$, contém os cartões deste espaço amostral que não são urgentes: $A^c=\{\mathrm{R1},\mathrm{R2},\mathrm{V1}\}$. Há três cartões fora de A, então $P(A^c)=3/6=1/2$. Para qualquer evento E no mesmo sorteio, E e $E^c$ repartem S sem repetir cartão: $|E|+|E^c|=|S|$. Dividindo por $|S|$, obtemos
+
+$$
+P(E^c)=1-P(E).
+$$
+
+Por exemplo, se T é “saiu revisar”, $T=\{\mathrm{V1}\}$, então “não saiu revisar” inclui cinco cartões: $P(T^c)=1-1/6=5/6$. O complemento é sempre relativo ao S declarado, não a mensagens não listadas.
+
+Para ver uma sobreposição, acrescentemos aos cartões uma segunda marcação fictícia: U2, R1 e V1 têm uma estrela desenhada; U1, U3 e R2 não têm. Seja $B=\{\mathrm{U2},\mathrm{R1},\mathrm{V1}\}$ o evento “saiu cartão com estrela”. A etiqueta e a estrela são dois campos diferentes; um cartão urgente pode ter estrela. Queremos a chance de “urgente **ou** com estrela”, sendo “ou” inclusivo. A lista direta é
+
+$$
+A\cap B=\{\mathrm{U2}\},\qquad
+A\cup B=\{\mathrm{U1},\mathrm{U2},\mathrm{U3},\mathrm{R1},\mathrm{V1}\}.
+$$
+
+Assim, $P(A\cap B)=1/6$ e $P(A\cup B)=5/6$. Somar $P(A)+P(B)=3/6+3/6$ daria $6/6$, pois U2 apareceria nas duas parcelas. Subtrair sua segunda contagem preserva U2 na união e corrige o total: $3/6+3/6-1/6=5/6$.
+
+Essa correção não depende dos nomes dos cartões. Para eventos quaisquer A e B **do mesmo espaço finito não vazio, com resultados elementares equiprováveis**, a contagem vista na aula 09 fornece $|A\cup B|=|A|+|B|-|A\cap B|$. Ao dividir cada parcela por $|S|$, mantendo o mesmo denominador, obtemos
+
+$$
+P(A\cup B)=P(A)+P(B)-P(A\cap B).
+$$
+
+Se $A\cap B=\varnothing$, os eventos são **disjuntos**: não há cartão que satisfaça ambos, $P(A\cap B)=0$, e a regra se reduz a $P(A\cup B)=P(A)+P(B)$. Por exemplo, urgente e revisar são disjuntos, pois cada cartão tem uma única etiqueta: a chance de “urgente ou revisar” é $3/6+1/6=4/6=2/3$. Urgente e com estrela não são disjuntos; olhar os dois campos antes de somar evita duplicar U2. Interseção significa “as duas condições”, e sua probabilidade aqui continua sendo a contagem dos membros de $A\cap B$ dividida por seis.
+
+## Quando o resultado é um grupo de dois
+
+Contagem também ajuda quando muda o resultado do experimento. Separe U1, U2, R1 e V1 e imagine agora um sorteio de **um par sem ordem**, entre todos os pares distintos de dois cartões, cada par com a mesma chance. O novo espaço amostral não é o S de seis resultados acima. Como não há reposição, a ordem não importa e todos os grupos de dois são permitidos, a aula 12 dá $\binom42=6$ pares. Podemos conferi-los:
+
+$$
+\{\mathrm{U1},\mathrm{U2}\},\ \{\mathrm{U1},\mathrm{R1}\},\ \{\mathrm{U1},\mathrm{V1}\},\
+\{\mathrm{U2},\mathrm{R1}\},\ \{\mathrm{U2},\mathrm{V1}\},\ \{\mathrm{R1},\mathrm{V1}\}.
+$$
+
+Cinco contêm ao menos um urgente; somente $\{\mathrm{R1},\mathrm{V1}\}$ não contém nenhum. Logo a chance do evento “ao menos um urgente” é $5/6$ **sob a hipótese de pares equiprováveis**. O 6 no denominador agora conta pares, não cartões; sem essa hipótese, a combinação conta possibilidades, mas não determina suas chances.
+
+A ementa institucional (*Matemática Discreta para IA*, `discreta_ementa.pdf`, pp. 1–2) inclui operações entre conjuntos e análise combinatória, mas **não enumera probabilidade**: esta aula é o acréscimo solicitado pelo docente. *Fundamentos de Matemática Elementar*, volume 5, foi indicado como patamar de nível, não consultado para produzir estes exemplos e argumentos originais.
+
+## Fixação — resolva no caderno
+
+**Lista formativa (26 min de tentativa e 5 min de checagem inicial no bloco).** Salvo aviso contrário, um cartão é sorteado uniformemente de $S=\{\mathrm{U1},\mathrm{U2},\mathrm{U3},\mathrm{R1},\mathrm{R2},\mathrm{V1}\}$, seis cartões fictícios distintos. U significa urgente, R rotina e V revisar; cada cartão tem uma só etiqueta. Uma estrela está desenhada somente em U2, R1 e V1. Escreva os resultados favoráveis e justifique os denominadores; calculadora comum é opcional.
+
+1. Defina por listagem o evento A “urgente” e calcule $P(A)$. Calcule também $P(\varnothing)$, $P(S)$ e explique por que essas probabilidades e $P(A)$ pertencem ao intervalo de 0 a 1. Se, em vez de cartões, alguém sorteasse uniformemente **uma das três etiquetas**, a chance de urgente ainda seria $3/6$? Explique a mudança de experimento.
+2. Seja T o evento “revisar”. Liste $T^c$, calcule $P(T^c)$ pela contagem e pela regra do complemento. Diga qual é o universo do complemento.
+3. Seja A “urgente” e B “com estrela”. Liste $A\cap B$ e $A\cup B$. Calcule $P(A\cap B)$ e $P(A\cup B)$ tanto por listagem quanto pela fórmula da união. Qual cartão seria contado duas vezes se somássemos apenas $P(A)+P(B)$?
+4. Sejam C “rotina” e T “revisar”. Liste $C\cap T$ e $C\cup T$; calcule $P(C\cup T)$ e explique por que a soma direta das duas probabilidades funciona aqui. A frase “há seis cartões, logo todo sorteio dentre eles permite dividir favoráveis por seis”, sem dizer que têm chances iguais, é suficiente? Justifique.
+5. **Novo experimento:** disponha apenas dos quatro cartões distintos U1, U2, R1 e V1 e sorteie uniformemente um dos grupos de dois cartões **sem ordem e sem reposição**, sendo todos os grupos admitidos. Liste o novo espaço amostral, calcule sua cardinalidade por $\binom42$ e ache a probabilidade de o grupo conter ao menos um urgente. Explique por que o denominador não é quatro e por que o cálculo pressupõe pares equiprováveis.

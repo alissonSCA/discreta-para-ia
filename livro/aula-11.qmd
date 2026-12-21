@@ -1,0 +1,58 @@
+---
+title: "Arranjos: escolher com ordem"
+---
+
+::: {.materiais}
+[<i class="bi bi-file-earmark-pdf"></i> Apostila em PDF](materiais/apostila/aula-11.pdf){.mat .mat-pdf target="_blank"}
+:::
+
+## Duas posições entre quatro características
+
+Uma equipe dispõe de quatro características **fictícias** para organizar uma demonstração de classificação: F (frequência de uso), T (tamanho do texto), C (canal de chegada) e H (horário). Ela quer escrever as **duas primeiras posições de uma lista de prioridade**, sem repetir característica. Um resultado é, por exemplo, $(C,F)$: C ficou em primeiro e F em segundo. O resultado $(F,C)$ é diferente, pois a prioridade foi invertida. Não estamos afirmando que alguma dessas características é melhor para classificar dados reais; só contamos listas admitidas pela regra do exercício.
+
+Para a primeira posição há quatro escolhas. Feita essa escolha, restam três para a segunda, qualquer que tenha sido a primeira. Pelo princípio multiplicativo da aula 09, há $4\cdot3=12$ listas. Podemos conferir agrupando pelo primeiro lugar:
+
+| Primeira posição | Listas completas |
+|---|---|
+| F | (F,T), (F,C), (F,H) |
+| T | (T,F), (T,C), (T,H) |
+| C | (C,F), (C,T), (C,H) |
+| H | (H,F), (H,T), (H,C) |
+
+Cada linha contém três resultados, e nenhuma lista aparece em duas linhas. Se a pergunta fosse somente **quais duas características** foram escolhidas, sem primeiro e segundo lugar, (F,C) e (C,F) seriam o mesmo par de características. Nesse caso a lista acima repetiria cada dupla; basta, por enquanto, reconhecer que as duplas são {F,T}, {F,C}, {F,H}, {T,C}, {T,H} e {C,H}, seis ao todo. A regra geral para escolher grupos sem ordem será estudada na aula 12. Escrever nomes sempre em ordem alfabética para apresentar um grupo não transforma a escolha desse grupo em um ranking. A ordem só altera o resultado quando o enunciado dá significado às posições, como primeiro e segundo lugar.
+
+## De escolhas sucessivas à fórmula
+
+Um **arranjo** de $k$ entre $n$ objetos distintos é uma sequência de $k$ objetos escolhidos dos $n$, sem reutilizar nenhum; duas sequências que diferem em objeto ou posição contam como resultados diferentes. Aqui $n$ e $k$ são inteiros com $0\leq k\leq n$, e todas as sequências sem repetição são permitidas. Denotamos por $A(n,k)$ o número desses arranjos. No ranking anterior, $n=4$ e $k=2$; portanto $A(4,2)=12$.
+
+Se $k\geq1$, há $n$ opções para a primeira posição, $n-1$ para a segunda, se houver segunda, e $n-j+1$ para a posição $j$, até a posição $k$. O que importa não é quais objetos foram usados antes, mas quantos restam: em cada ramo da etapa $j$ foram retirados exatamente $j-1$ objetos. Cada caminho produz uma sequência distinta e cada sequência permitida tem um único caminho. Assim,
+
+$$
+A(n,k)=n(n-1)\cdots(n-k+1)\qquad (1\leq k\leq n).
+$$
+
+O último fator é $n-k+1$ porque, antes de preencher a última das $k$ posições, $k-1$ objetos já foram usados. Por exemplo, se escolhermos três entre cinco objetos distintos para três lugares, são cinco opções, depois quatro e depois três: $A(5,3)=5\cdot4\cdot3=60$. Não multiplicamos por $2\cdot1$: esses objetos não serão postos em posições adicionais. Uma permutação dos cinco, estudada na aula 10, preencheria **todos** os cinco lugares e teria $5!=120$ resultados.
+
+Também podemos escrever o mesmo produto por meio de fatoriais. Para $0\leq k\leq n$, a expansão $n!=n(n-1)\cdots(n-k+1)(n-k)!$ separa os $k$ primeiros fatores decrescentes dos fatores restantes, entendendo o primeiro produto como 1 quando $k=0$. Como $(n-k)!\geq1$, a divisão é válida e os fatores finais se cancelam:
+
+$$
+A(n,k)=\frac{n!}{(n-k)!}.
+$$
+
+No exemplo, $A(5,3)=5!/(5-3)!=5!/2!=(5\cdot4\cdot3\cdot2\cdot1)/(2\cdot1)=60$. Calcular só $5!$ incluiria posições que a tarefa não pediu. A fórmula do quociente também cobre os limites: se $k=0$, há uma única sequência vazia (nenhuma posição para preencher), e $A(n,0)=n!/n!=1$, inclusive quando $n=0$, pois $0!=1$. Se $k=n$, todas as posições são preenchidas, $A(n,n)=n!/0!=n!$. O produto com zero fatores é entendido como 1, não como zero.
+
+## A pergunta decide se a fórmula serve
+
+Em uma lista de duas prioridades distintas entre F, T, C e H, a primeira posição tem uma função diferente da segunda: a ordem importa. Em uma seleção apenas para compor um grupo, inverter a escrita não muda a escolha: não aplicar $A(4,2)$ para contar os grupos. Além disso, a proibição de repetir precisa estar clara. Se dois lugares pudessem receber F ou T **com repetição**, seriam possíveis (F,F), (F,T), (T,F) e (T,T): quatro listas. Já $A(2,2)=2\cdot1=2$ contaria somente as duas listas com objetos diferentes. Não usamos essa fórmula para escolhas com reposição nem para restrições adicionais que retirem algumas sequências; nesses casos voltamos às etapas ou à lista de resultados permitidos.
+
+Antes da conta, identifique o que constitui um resultado, se os lugares têm papéis diferentes, se cada objeto pode ser usado de novo e se todas as sequências restantes são permitidas. Os totais aqui descrevem opções sob regras inventadas, não desempenho de um classificador nem probabilidade. A Unidade III da ementa institucional inclui arranjos e aplicações em IA (*Matemática Discreta para IA*, `discreta_ementa.pdf`, pp. 1–2). *Fundamentos de Matemática Elementar*, volume 5, indica o nível desejado para a combinatória do curso; não foi consultado para esta aula.
+
+## Fixação — resolva no caderno
+
+**Lista formativa da aula:** 25 min para tentativa individual e 5 min finais para iniciar a conferência. Use papel; calculadora comum, se desejar. Todos os objetos e contextos são didáticos e fictícios; indique o resultado contado e justifique se ordem e repetição importam.
+
+1. Com as características distintas F, T, C e H das notas, escolha as duas primeiras posições de uma lista de prioridade, sem repetir e admitindo qualquer característica em qualquer posição. Quantos rankings parciais existem? Indique as opções por posição, escreva $A(n,k)$ como produto e como quociente de fatoriais e confira agrupando pelo primeiro lugar.
+2. Cinco cartões distintos A, B, C, D e E podem ocupar três posições numeradas, sem repetição e sem restrições de posição. Quantas listas há? Compare com o total de filas que usam todos os cinco cartões. Explique por que os totais diferem.
+3. Entre as características F, T, C e H, uma equipe deseja **somente escolher duas** para estudar, sem definir prioridade; todos os grupos de dois são admitidos. Outra pessoa escreveu cada dupla em ordem alfabética para arquivá-la. Liste os grupos diferentes e diga se $A(4,2)=12$ responde à pergunta. O arquivamento alfabético altera o que é contado?
+4. Calcule $A(4,0)$, $A(0,0)$ e $A(4,4)$. Para cada caso, interprete quantas posições são preenchidas e confira usando $A(n,k)=n!/(n-k)!$ e $0!=1$.
+5. Há apenas dois símbolos distintos X e Y para preencher duas casas em ordem. (a) Se cada símbolo pode ser usado **no máximo uma vez**, liste as sequências e conte-as. (b) Se é permitido usar o mesmo símbolo nas duas casas, liste todas as sequências e conte-as. Explique em qual situação $A(2,2)$ é aplicável e por quê.

@@ -1,0 +1,66 @@
+---
+title: "Funções discretas, domínio e imagem"
+---
+
+::: {.materiais}
+[<i class="bi bi-file-earmark-pdf"></i> Apostila em PDF](materiais/apostila/aula-07.pdf){.mat .mat-pdf target="_blank"}
+[<i class="bi bi-easel"></i> Slides](materiais/slides/aula-06-07.html){.mat .mat-slides target="_blank"}
+:::
+
+## Uma marca em cada linha
+
+Nas aulas anteriores, uma **relação** de um conjunto de entradas em um conjunto de saídas era qualquer subconjunto do produto cartesiano. Retomemos os dados **fictícios**: o conjunto de mensagens é $U=\{\mathrm{M1},\mathrm{M2},\mathrm{M3},\mathrm{M4}\}$ e o conjunto de etiquetas é $C=\{\text{urgente},\text{rotina},\text{revisar}\}$. A relação que registra a etiqueta recebida por cada mensagem é
+
+$$
+R=\{(\mathrm{M1},\text{urgente}),(\mathrm{M2},\text{urgente}),
+(\mathrm{M3},\text{rotina}),(\mathrm{M4},\text{revisar})\}\subseteq U\times C.
+$$
+
+Para M1 há um par em R, para M2 também, e assim por diante até M4. Em cada linha de uma tabela cujas linhas são as mensagens de U e cujas colunas são as etiquetas de C, aparece **exatamente uma** marca. Essa condição permite chamar R de **função de U em C**. Escrevemos $f:U\to C$ e $f(\mathrm{M1})=\text{urgente}$, por exemplo. A escrita $f(\mathrm{M1})$ indica a saída atribuída à entrada M1; não é uma multiplicação. Embora R seja um conjunto de pares e f seja a função descrita por esses pares, aqui eles registram a mesma atribuição: $(u,c)\in R$ exatamente quando $f(u)=c$.
+
+Em geral, uma **função** $f:A\to B$ é uma relação $F\subseteq A\times B$ em que, para **cada** $a\in A$, existe **exatamente um** $b\in B$ com $(a,b)\in F$. O conjunto A é o **domínio**: especifica todas as entradas que precisam receber saída. B é o **contradomínio**: especifica quais saídas são admitidas. Não basta olhar os pares que foram escritos; é preciso conferir cada entrada declarada em A. Se uma entrada não aparecer em par algum, a relação não é função de A em B. Se aparecer ligada a duas saídas **diferentes**, também não é função. Repetir a escrita do mesmo par numa listagem de conjunto não produz uma segunda saída: conjuntos não contam cópias do mesmo elemento.
+
+Compare com a relação de sugestões fictícias da aula 06,
+
+$$
+S=\{(\mathrm{M1},\text{urgente}),(\mathrm{M1},\text{revisar}),
+(\mathrm{M2},\text{urgente})\}\subseteq U\times C.
+$$
+
+S é uma relação válida, mas **não** uma função $U\to C$. M1 tem duas saídas diferentes, enquanto M3 e M4 não têm saída. Não é necessário saber se as sugestões são boas para decidir isso: o teste é sobre a quantidade de saídas por entrada no domínio anunciado. Por outro lado, M1 e M2 receberem a **mesma** etiqueta em R não causa problema. A restrição é uma saída por *entrada*, não uma entrada por *saída*.
+
+## Onde ficam as saídas efetivamente obtidas?
+
+Uma equipe inventou uma segunda tabela, independente das mensagens anteriores, para atribuir a cinco registros um destino de revisão. O domínio é $D=\{\mathrm{T1},\mathrm{T2},\mathrm{T3},\mathrm{T4},\mathrm{T5}\}$ e o contradomínio é $E=\{\text{fila A},\text{fila B},\text{fila C}\}$. Os destinos são nomes de filas neste exemplo didático, não resultados de um sistema real.
+
+| Entrada em $D$ | Saída em $E$ |
+|---|---|
+| T1 | fila A |
+| T2 | fila B |
+| T3 | fila A |
+| T4 | fila B |
+| T5 | fila A |
+
+A tabela define $g:D\to E$: todas as cinco entradas estão presentes, cada uma com uma saída de E. Por exemplo, $g(\mathrm{T3})=\text{fila A}$. Podemos escrever a mesma função por pares:
+
+$$
+G=\{(\mathrm{T1},\text{fila A}),(\mathrm{T2},\text{fila B}),
+(\mathrm{T3},\text{fila A}),(\mathrm{T4},\text{fila B}),
+(\mathrm{T5},\text{fila A})\}\subseteq D\times E.
+$$
+
+A **imagem** de g, indicada por $g(D)$, contém as saídas que de fato aparecem quando percorremos todas as entradas de D: $g(D)=\{g(d):d\in D\}=\{\text{fila A},\text{fila B}\}$. Ao fazer a listagem, registramos fila A uma vez só, embora três entradas cheguem a ela. A fila C pertence ao contradomínio E, mas não à imagem $g(D)$. Portanto $g(D)\subseteq E$, neste caso com inclusão estrita. Nenhuma regra de função exige usar todos os elementos do contradomínio. Na função das etiquetas, diferentemente, $f(U)=C$, porque urgente, rotina e revisar aparecem entre as saídas. Essa igualdade é uma informação obtida dos pares de R, não uma exigência da definição de função.
+
+Para testar uma tabela finita, escreva primeiro seu domínio e seu contradomínio. Percorra cada linha esperada no domínio: verifique se há exatamente uma saída e se ela pertence ao contradomínio. Só depois, se o teste passar, reúna as saídas distintas para obter a imagem. Assim, uma tabela parcial não ganha o nome de função apenas porque é possível calcular saídas para as entradas que aparecem nela. A próxima aula retomará, em uma oficina, a diferença entre conjunto de pares, relação e função.
+
+A unidade II da ementa institucional inclui relações, funções discretas e aplicações computacionais (*Matemática Discreta para IA*, `discreta_ementa.pdf`, p. 1). As tabelas de mensagens e filas são exemplos didáticos fictícios. *Fundamentos de Matemática Elementar*, volume 1, é uma indicação de nível inicial, não uma obra consultada para esta aula; a referência aberta de Levin tampouco foi consultada.
+
+## Fixação — resolva no caderno
+
+**Lista formativa: 28 min de tentativa e 5 min de checagem no bloco.** Os dados são fictícios; não se requer código. Ao rejeitar uma função, aponte a entrada e a condição que falha. Para as funções, informe domínio, contradomínio, avaliações solicitadas e imagem como conjunto de saídas diferentes.
+
+1. Retome $U=\{\mathrm{M1},\mathrm{M2},\mathrm{M3},\mathrm{M4}\}$, $C=\{\text{urgente},\text{rotina},\text{revisar}\}$ e as relações $R$ e $S$ das notas. Qual delas define uma função $U\to C$? Justifique examinando as quatro entradas. Para a que é função, calcule $f(\mathrm{M2})$, $f(\mathrm{M4})$ e $f(U)$. Nesse caso, imagem e contradomínio são iguais?
+2. Seja $A=\{a,b,c\}$ e $B=\{0,1,2\}$. Classifique cada relação **de A em B** como função ou não, justificando por entrada: $H=\{(a,0),(b,0),(c,2)\}$; $J=\{(a,1),(c,2)\}$; $K=\{(a,0),(b,1),(b,2),(c,0)\}$. Para cada função encontrada, escreva a imagem. Ter duas entradas com saída 0 impede alguma delas de ser função?
+3. Uma equipe inventou quatro registros $P=\{\mathrm{P1},\mathrm{P2},\mathrm{P3},\mathrm{P4}\}$ e os destinos possíveis $Q=\{\text{triagem},\text{arquivo},\text{revisão}\}$. A tabela de destinos contém P1 → arquivo; P2 → triagem; P3 → arquivo; P4 → triagem. Escreva os pares que definem $h:P\to Q$, explique por que h é função, calcule $h(\mathrm{P3})$, liste $h(P)$ e indique qual destino pertence a Q mas não à imagem. Desenhe setas se desejar, mantendo os conjuntos identificados.
+4. Ainda com A e B do item 2, considere $L=\{(a,0),(a,1),(c,1)\}\subseteq A\times B$. Explique por que L não define uma função $A\to B$. **Sem mudar A nem B**, retire e/ou acrescente o menor número possível de pares para obter uma função $\ell:A\to B$. Escreva a nova relação, diga quantas alterações fez e calcule sua imagem. Há mais de uma resposta possível?
+5. Para $g:D\to E$ da tabela das notas, $D=\{\mathrm{T1},\mathrm{T2},\mathrm{T3},\mathrm{T4},\mathrm{T5}\}$, $E=\{\text{fila A},\text{fila B},\text{fila C}\}$, com saídas fila A, fila B, fila A, fila B, fila A nessa ordem. Mantendo os **mesmos pares**, é possível declarar $g:D\to E_1$ com $E_1=\{\text{fila A},\text{fila B}\}$? E declarar $g:D\to E_2$ com $E_2=\{\text{fila A},\text{fila C}\}$? Justifique usando imagem e pertencimento das saídas ao contradomínio. A imagem muda quando apenas o contradomínio permitido é ampliado ou reduzido, sem mudar os pares?

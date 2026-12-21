@@ -1,0 +1,71 @@
+---
+title: "Caminhos e busca em grafos pequenos"
+---
+
+::: {.materiais}
+[<i class="bi bi-file-earmark-pdf"></i> Apostila em PDF](materiais/apostila/aula-15.pdf){.mat .mat-pdf target="_blank"}
+[<i class="bi bi-easel"></i> Slides](materiais/slides/aula-14-15.html){.mat .mat-slides target="_blank"}
+:::
+
+## De uma ligação a uma sequência
+
+Na aula anterior, uma equipe organizou estados **fictícios** de cartões de teste num grafo simples não orientado. Vamos manter exatamente esse esquema: I (início), C (conferência), R (revisão), F (finalização) e P (pendente). As ligações diretas são I–C, I–R, C–R e C–F. Em símbolos,
+
+$$
+G=(V,E),\quad V=\{I,C,R,F,P\},\quad
+E=\{\{I,C\},\{I,R\},\{C,R\},\{C,F\}\}.
+$$
+
+As chaves internas indicam arestas sem seta: podemos atravessar I–C tanto de I para C como de C para I. P pertence a V, embora não tenha vizinhos. Um desenho possível, que não acrescenta nenhuma ligação, é:
+
+```text
+    I
+   / \
+  R---C---F       P
+```
+
+Um **caminho simples** de um vértice até outro é uma sequência de vértices na qual cada par consecutivo é ligado por uma aresta e nenhum vértice aparece duas vezes. Por exemplo, I, R, C, F é um caminho simples: I–R, R–C e C–F são arestas do grafo. Seu **comprimento é 3**, pois atravessa três arestas, embora escrevamos quatro vértices. I, C, F também chega de I a F, com comprimento 2. A sequência I, F não é caminho, pois falta a aresta I–F; I, C, R, C, F não é caminho *simples*, pois C se repete. O vértice inicial sozinho pode ser considerado um caminho simples de comprimento zero até ele mesmo.
+
+Dizemos que um vértice é **alcançável** a partir de outro quando existe um caminho entre eles. F é alcançável a partir de I pelos caminhos acima; P não é alcançável a partir de I, pois nenhuma aresta toca P. No grafo não orientado, inverter um caminho válido também produz um caminho: F, C, I liga F a I. Isso não autoriza criar arestas novas entre as extremidades: I e F continuam não adjacentes. Os estados deste exemplo não são dados reais nem descrevem um sistema treinado.
+
+Quando as ligações são **arcos orientados**, é preciso seguir as setas. No segundo esquema da aula 14, $V_o=\{I,C,R,F\}$ e $A_o=\{(I,C),(C,R),(R,C),(C,F)\}$. Um caminho orientado simples usa em cada passo o arco que sai do vértice atual e entra no seguinte. I, C, F é válido, de comprimento 2, mas F, C, I não é: não existe arco saindo de F, nem arco de C para I. R, C, F é válido; já R, I não é, mesmo que I alcance R por I, C, R. Para calcular alcançabilidade com setas, a pergunta “de onde para onde?” é indispensável.
+
+## Busca em largura: uma fila de descobertos
+
+Encontrar um caminho por inspeção fica difícil mesmo num desenho um pouco maior. Uma **busca** é uma maneira sistemática de examinar os vértices alcançáveis sem ficar voltando indefinidamente pelo triângulo I–C–R. Primeiro faremos busca em largura em G, começando por I. A lista de vizinhos, agora **ordenada alfabeticamente pelo rótulo** em cada linha, é: C: F, I, R; F: C; I: C, R; P: nenhum; R: C, I. A ordem escolhida serve apenas para tornar o registro da busca reproduzível, não muda as arestas.
+
+Usamos uma **fila**: o primeiro a entrar é o primeiro a sair (FIFO). Colocamos I na fila e o marcamos como **descoberto**. Em cada passo, retiramos o primeiro vértice da fila, anotamos que ele foi **examinado**, e percorremos seus vizinhos em ordem alfabética. Cada vizinho ainda não descoberto é marcado naquele instante, colocado no fim da fila e recebe como **predecessor** o vértice que o descobriu. Um vértice marcado não volta à fila. Neste quadro, a ordem de exame é a ordem de retirada; a ordem de descoberta pode ser diferente. A fila é mostrada da frente para o fim.
+
+| Retirado para exame | Novos descobertos, na ordem | Fila após examinar | Predecessores novos |
+|---|---|---|---|
+| início: nenhum | I | I | I: nenhum |
+| I | C, R | C, R | C: I; R: I |
+| C | F | R, F | F: C |
+| R | nenhum | F | — |
+| F | nenhum | vazia | — |
+
+Ao examinar C, não recolocamos I nem R: ambos já tinham sido descobertos. Assim, a **ordem de descoberta** é I, C, R, F e a **ordem de exame** também é I, C, R, F neste pequeno caso; não se deve supor que sempre coincidam. P permanece sem descoberta: a busca a partir de I não consegue sair do grupo ligado a I. Para obter o caminho até F, seguimos os predecessores ao contrário: F veio de C, que veio de I; invertendo, I, C, F tem comprimento 2. Até R, o predecessor é I, logo I, R tem comprimento 1.
+
+Em um grafo **sem pesos**, “mais curto” significa **menor número de arestas**, não menor distância no papel ou menor custo. A fila da busca em largura examina primeiro I (distância zero); depois seus vizinhos C e R (uma aresta); só então F, descoberto a partir de C (duas arestas). Neste exemplo não existe aresta I–F, portanto nenhum caminho de comprimento 1 até F, e o caminho de comprimento 2 é mínimo. De modo geral, sob esta regra de marcar ao enfileirar, a fila conclui as descobertas de uma camada de distância antes de avançar às seguintes: todo vértice descoberto diretamente da camada de $k$ arestas recebe um caminho de $k+1$ arestas. Por isso o primeiro predecessor atribuído fornece um caminho com o menor número de arestas em grafos sem pesos. Essa afirmação não compara pesos de arestas nem substitui a checagem de que o destino foi alcançado.
+
+## Busca em profundidade: seguir antes de voltar
+
+Na **busca em profundidade**, começamos em I, marcamos o vértice no instante em que entramos nele e escolhemos o primeiro vizinho ainda não marcado em ordem alfabética. Seguimos essa escolha imediatamente; quando não há vizinho novo, voltamos ao vértice anterior e tentamos o próximo. Os vértices ativos formam uma **pilha**: o último a entrar é o primeiro a sair quando voltamos (LIFO). Aqui não reservamos antecipadamente todos os vizinhos de I na pilha nem os marcamos antes de entrar neles; essa escolha é importante para fixar o resultado da simulação manual.
+
+Entramos em I, depois C. Em C, F é o primeiro vizinho ainda não marcado; entramos em F e voltamos porque seu único vizinho, C, já foi marcado. De volta a C, ignoramos I, já marcado, e entramos em R. Os dois vizinhos de R, C e I, já estão marcados; voltamos por C até I. A ordem de entrada, que chamaremos aqui **ordem de descoberta da profundidade**, é I, C, F, R; ao fim, P continua não alcançado. Os predecessores são C: I, F: C e R: C. A pilha de vértices ativos ao longo das entradas é [I], [I,C], [I,C,F], depois [I,C] ao voltar de F, [I,C,R], [I,C] e [I]. Não estamos chamando a ordem de retorno de ordem de descoberta.
+
+A busca em profundidade encontrou para R o caminho I, C, R, de comprimento 2, embora exista I, R, de comprimento 1. A busca em largura havia registrado I como predecessor de R. Assim, **profundidade encontra um caminho quando o vértice é alcançável, mas não promete o menor número de arestas**. Ambas as buscas dependem da ordem de vizinhos para a sequência exata; a existência de caminho não depende dessa convenção. Na próxima aula, outras estruturas de ligações e de decisões serão examinadas; aqui usamos apenas os grafos e caminhos definidos acima. Caminhos e busca constam da Unidade IV da ementa institucional (*Matemática Discreta para IA*, `discreta_ementa.pdf`, p. 2).
+
+## Fixação — resolva no caderno
+
+**Lista formativa, tentativa de 27 min e checagem de 5 min dentro do bloco.** Use o grafo não orientado fictício $G$ das notas, com $V=\{I,C,R,F,P\}$ e arestas I–C, I–R, C–R, C–F, salvo indicação contrária. Grafos são finitos, simples e sem pesos. Nas buscas, a lista de vizinhos é C: F, I, R; F: C; I: C, R; P: nenhum; R: C, I; processe vizinhos em ordem alfabética. Escreva o motivo de cada resposta, não apenas letras soltas.
+
+1. Classifique as sequências I,C,F; I,F; I,C,R,C,F; R,I,C,F como caminhos simples válidos ou não em G. Para cada caminho simples válido, indique comprimento e confira as arestas usadas. Por que contar os nomes não dá o comprimento?
+
+2. Dê um caminho simples de F a R e seu comprimento. I alcança P? P alcança P? Justifique a última resposta com a convenção de caminho de comprimento zero.
+
+3. Faça a **busca em largura** a partir de I. Marque I ao enfileirar inicialmente; depois retire o primeiro da fila e, ao examiná-lo, marque e enfileire no fim cada vizinho ainda não descoberto. Faça uma tabela com vértice retirado, novos descobertos, fila resultante (frente à esquerda) e predecessores novos, até esvaziar a fila. Indique separadamente a ordem de retirada e os caminhos obtidos até R e F; diga por que o caminho até F tem o menor número de arestas.
+
+4. Faça a **busca em profundidade** a partir de I: marque ao **entrar** em cada vértice; escolha imediatamente o primeiro vizinho ainda não marcado, volte quando não houver opção nova e só então continue a lista de vizinhos do ponto ao qual voltou. Registre a ordem de entrada, os predecessores de C, F e R e a sequência da pilha de vértices ativos até entrar em R. Compare os caminhos até R obtidos nos itens 3 e 4: qual é menor em número de arestas? A profundidade o garantiu?
+
+5. Agora use **somente** o grafo orientado com vértices $\{I,C,R,F\}$ e arcos $(I,C),(C,R),(R,C),(C,F)$. Indique se I,C,R e R,C,F são caminhos orientados simples, com seus comprimentos; diga se há caminho orientado de F até I e de R até I. Justifique sem inverter arcos dados.

@@ -1,0 +1,59 @@
+---
+title: "Combinações, aplicações e revisão"
+---
+
+::: {.materiais}
+[<i class="bi bi-file-earmark-pdf"></i> Apostila em PDF](materiais/apostila/aula-12.pdf){.mat .mat-pdf target="_blank"}
+[<i class="bi bi-easel"></i> Slides](materiais/slides/aula-11-12.html){.mat .mat-slides target="_blank"}
+:::
+
+## Escolher um grupo, não preencher posições
+
+Retomemos quatro características **fictícias** para uma demonstração de classificação: F (frequência de uso), T (tamanho do texto), C (canal de chegada) e H (horário). Suponha que a equipe queira escolher **duas características para compor um grupo**, sem definir primeira e segunda prioridades. O resultado é um conjunto como $\{F,C\}$. Escrever $\{C,F\}$ não cria outro grupo: os mesmos dois elementos foram escolhidos. Se a pergunta pedisse uma lista de prioridade, $(F,C)$ e $(C,F)$ seriam duas listas diferentes, como na aula 11. A maneira de escrever os nomes no papel não decide se há ordem; quem decide é o significado do resultado pedido.
+
+Podemos conferir os grupos sem usar fórmula. Fixando uma forma de registrar cada conjunto apenas uma vez, temos
+
+$$
+\{F,T\},\quad \{F,C\},\quad \{F,H\},\quad \{T,C\},\quad \{T,H\},\quad \{C,H\}.
+$$
+
+São seis grupos. Já para ocupar duas posições distintas, cada uma das quatro escolhas iniciais deixa três escolhas para a segunda, produzindo $A(4,2)=4\cdot3=12$ listas. Cada grupo da lista acima dá precisamente duas dessas listas: por exemplo, $\{F,C\}$ dá $(F,C)$ e $(C,F)$. Por isso $12/2=6$. A seleção de duas características descreve opções para uma demonstração inventada; seis não é uma medida de acerto de um classificador nem uma previsão sobre dados reais.
+
+## Por que dividimos por $k!$
+
+Uma **combinação de $k$ entre $n$** é a escolha de um subconjunto com exatamente $k$ elementos entre $n$ objetos distintos, sem repetir objetos e sem distinguir a ordem em que os elementos são escritos. Indicamos o número de grupos por $\binom nk$, lido “$n$ escolhe $k$”. Supomos que $n$ e $k$ são inteiros, $0\leq k\leq n$, e que qualquer grupo de $k$ objetos é admitido. As barras em $|G|=k$ indicam a quantidade de elementos do conjunto $G$, não posições.
+
+Para contar, primeiro imaginamos que as $k$ escolhas ocupam posições, da primeira à última. A aula 11 dá $A(n,k)=n!/(n-k)!$ listas sem repetição. Agora fixe um grupo particular de $k$ objetos. Ele pode ser escrito nessas $k$ posições em $k!$ ordens: há $k$ opções para a primeira, depois $k-1$, até uma. Toda lista ordenada determina exatamente um grupo quando ignoramos suas posições, e **cada** grupo admitido gera o mesmo número $k!$ de listas. Assim as listas se distribuem em blocos de $k!$, um bloco por grupo, sem sobreposição. Logo
+
+$$
+A(n,k)=\binom nk\,k!,\qquad
+\boxed{\displaystyle\binom nk=\frac{A(n,k)}{k!}=\frac{n!}{k!(n-k)!}}.
+$$
+
+No exemplo, $\binom42=A(4,2)/2!=12/2=6$, exatamente os seis conjuntos listados. Dividir por $k!$ não significa retirar grupos: significa deixar de contar como resultados distintos as várias ordens de **um mesmo** grupo. A justificativa só funciona assim porque os objetos são distintos, não podem ser repetidos e todos os grupos de tamanho $k$ são permitidos. Se houver uma restrição adicional, é preciso verificar de novo quais grupos ou listas ela admite antes de aplicar a fórmula.
+
+Se $k=0$, escolhemos o único grupo vazio, $\varnothing$; também há uma única lista vazia e $0!=1$. Portanto $\binom n0=A(n,0)/0!=1$, inclusive para $n=0$. Se $k=n$, há somente o grupo que contém todos os $n$ objetos, embora suas $n!$ ordens sejam listas diferentes: $\binom nn=n!/[n!0!]=1$. O símbolo $0!$ vale 1 porque há uma única ordenação vazia, não porque se multiplicou por zero. Esses limites também mostram por que o denominador da fórmula nunca é zero no domínio declarado.
+
+Com cinco características distintas $F,T,C,H,L$, escolher três para um grupo, sem prioridade, daria $\binom53=5!/(3!2!)=(5\cdot4\cdot3)/(3\cdot2\cdot1)=10$. O cancelamento pode ser visto em duas etapas: há $A(5,3)=5\cdot4\cdot3=60$ listas de três prioridades, e cada trio selecionado admite $3!=6$ ordens, então $60/6=10$ grupos. Nenhuma afirmação sobre qual trio melhoraria um sistema real decorre dessa contagem.
+
+## Revisão integrada: escolher a contagem a partir do resultado
+
+Não basta localizar uma palavra como “escolher” para decidir a fórmula. Primeiro descreva **um resultado completo**. Pergunte: há alternativas que não se cruzam ou etapas que precisam ser completadas? A ordem dos objetos escolhidos altera o resultado? Um mesmo objeto pode reaparecer? Há condições que proíbem caminhos? Uma lista pequena, uma árvore ou a indicação explícita das escolhas de cada posição pode conferir a resposta.
+
+Quando o resultado pertence a um de dois casos disjuntos, **somamos**. Por exemplo, uma ficha fictícia é de via A ou de via B, e a via faz parte do resultado: se A oferece dois rótulos e B oferece três, são $2+3=5$ fichas. Se os casos se sobrepõem, somar diretamente duplicaria resultados; para conjuntos finitos, $|A\cup B|=|A|+|B|-|A\cap B|$. Quando o resultado exige escolhas **sucessivas**, multiplicamos as opções se cada ramo tiver a quantidade indicada e cada resultado for obtido por um único caminho: dois rótulos e, para cada um, três canais dão $2\cdot3=6$ pares $(\text{rótulo},\text{canal})$. Se um rótulo admite só um canal, contamos separadamente os ramos e somamos seus totais. “Ou” entre vias exclusivas e “e” entre campos de um mesmo resultado têm papéis distintos.
+
+Quando usamos todos os $n$ objetos distintos uma vez e **a fila importa**, contamos $n!$ permutações: três cartões A, B, C dão $3!=6$ filas. Se apenas $k$ dos $n$ objetos distintos ocupam posições diferentes, sem repetição e com todas as sequências permitidas, contamos $A(n,k)=n!/(n-k)!$ arranjos: duas primeiras prioridades entre F, T, C, H dão 12 rankings. Se escolhemos somente o grupo de $k$, nas mesmas condições de distinção e ausência de repetição, contamos $\binom nk=A(n,k)/k!$ combinações: os mesmos dois atributos dão seis grupos. Em cada uma dessas três situações, trocar a ordem na escrita só muda o resultado quando há lugares ou prioridades com significado.
+
+Uma condição muda a lista admitida. Com tarefas distintas L (ler), V (verificar) e R (registrar), há seis filas se todas forem permitidas; se L tiver de vir antes de V, a enumeração deixa LVR, LRV e RLV, apenas três. Aplicar $3!$ sem conferir a condição incluiria filas proibidas. Se for permitido reutilizar um objeto em duas posições, a quantidade de escolhas por etapa também muda: com X e Y, as listas $(X,X),(X,Y),(Y,X),(Y,Y)$ são quatro, não $A(2,2)=2$. Descrever ordem, repetição e restrições antes da conta é mais seguro que decorar qual fórmula vem depois de qual palavra.
+
+Estas contagens tratam possibilidades sob hipóteses declaradas; **probabilidade** de sorteios e eventos começa na aula 18. A prova individual presencial da aula 13 verifica contagem por casos e etapas, permutações, arranjos e combinações, com justificativa das hipóteses. A Unidade III da ementa institucional inclui princípio fundamental da contagem, permutações, arranjos, combinações e aplicações em IA (*Matemática Discreta para IA*, `discreta_ementa.pdf`, pp. 1–2). *Fundamentos de Matemática Elementar*, volume 5, é indicação de nível feita para o curso; não foi consultado para estes exemplos originais.
+
+## Fixação — resolva no caderno
+
+**Folha formativa de revisão da própria aula:** 28 min de tentativa e 7 min de checagem inicial dentro dos 120 min. Todos os contextos são fictícios; não há lista graduada adicional nem necessidade de código. Em cada item diga o que constitui um resultado e quais hipóteses tornam a contagem válida.
+
+1. Entre F, T, C e H, quatro características distintas, uma equipe escolhe exatamente duas para compor um grupo, sem prioridade e sem repetição; todos os grupos são permitidos. Liste todos os grupos. Quantas listas de duas prioridades seriam possíveis se a ordem passasse a importar? Mostre por que dividir essa quantidade por $2!$ responde à pergunta original.
+2. Entre cinco características distintas F, T, C, H e L, escolhem-se três para um grupo de estudo, sem prioridade, sem repetição e sem restrições adicionais. Calcule o número de grupos tanto por $A(5,3)/3!$ como por $\binom53=5!/(3!2!)$. Explique o que as seis ordens de um mesmo trio têm em comum.
+3. Calcule $\binom40$, $\binom44$ e $\binom00$, indicando em cada caso qual é o grupo escolhido. Por que não se substitui $0!$ por zero?
+4. Sem condições adicionais, responda separadamente: (a) de quantos modos se podem pôr três cartões distintos A, B e C em fila, usando todos uma vez? (b) De quantos modos se podem preencher primeiro e segundo lugares com duas características distintas retiradas de F, T, C e H, sem repetir? (c) Se só há X e Y para duas casas numeradas, mas **pode repetir** o símbolo, quantas listas há? Liste as do item (c) e explique por que $A(2,2)$ não vale nele.
+5. Uma ficha fictícia completa pertence **a exatamente uma** via, e o nome da via consta da ficha. Na via A, escolhe-se um rótulo entre urgente e rotina e depois um canal entre e-mail e chat; todos os pares são permitidos. Na via B, escolhe-se apenas uma etiqueta entre revisar, arquivar e descartar. Quantas fichas completas há? Liste-as, indicando a via, e explique onde se usa produto e onde se usa soma.

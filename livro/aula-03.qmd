@@ -1,0 +1,92 @@
+---
+title: "Implicação, equivalência e negação"
+---
+
+::: {.materiais}
+[<i class="bi bi-file-earmark-pdf"></i> Apostila em PDF](materiais/apostila/aula-03.pdf){.mat .mat-pdf target="_blank"}
+:::
+
+## O que uma regra “se... então...” permite concluir
+
+Nas aulas anteriores, uma proposição era uma afirmação completa que recebe V ou F. A negação $\neg p$ inverte o valor de $p$; $p\land q$ é V apenas quando as duas partes são V; $p\lor q$ é V quando pelo menos uma parte é V, inclusive quando ambas são V. Uma tabela-verdade examina combinações possíveis desses valores, não a frequência de registros em uma base de dados.
+
+Considere a regra de um filtro fictício: “Se uma mensagem tem a etiqueta urgente, então ela é encaminhada para análise”. Para uma mensagem **já escolhida**, escreva $p$: “essa mensagem tem a etiqueta urgente” e $q$: “essa mensagem é encaminhada para análise”. São duas afirmações completas depois de identificarmos a mensagem e os registros consultados. Escrevemos $p\Rightarrow q$, lido “se $p$, então $q$”. $p$ é o **antecedente** e $q$ é o **consequente**. Se a mensagem for urgente e não for encaminhada, a regra foi contrariada: $p$ é V e $q$ é F. Se ela for urgente e encaminhada, esse caso respeita a regra.
+
+E se a mensagem não for urgente? A regra não exige nenhuma saída para esse caso: ela pode ou não ser encaminhada. Assim, tanto F,V quanto F,F recebem V na implicação. Esse V significa **“não encontramos uma violação da regra neste caso”**, não “a causa do encaminhamento foi a urgência”, nem “testamos a regra em dados reais”. Chama-se às vezes *verdade vacuosa* esse V obtido quando o antecedente é F. Ele decorre do sentido preciso da implicação, que proíbe apenas V,F.
+
+| $p$ | $q$ | $p\Rightarrow q$ | Razão |
+|:---:|:---:|:---:|---|
+| V | V | V | A condição ocorreu e a consequência também. |
+| V | F | F | A condição ocorreu, mas a consequência falhou. |
+| F | V | V | A condição não ocorreu; a regra não proíbe $q$. |
+| F | F | V | A condição não ocorreu; a regra não exige $q$. |
+
+As quatro linhas são hipóteses sobre duas proposições, não quatro mensagens observadas. Se retomarmos as definições **fixas** da aula 02, $p$: “M1 tem a etiqueta urgente” e $q$: “M2 tem a etiqueta urgente”, temos somente a linha V,F, pois M1 é urgente e M2 é rotina. Com essas definições, $p\Rightarrow q$ é F: a frase composta não é uma regra que possa mudar o registro de M2. Nos próximos exemplos, redefiniremos $p$ e $q$ explicitamente para falar de condições de uma mesma mensagem.
+
+## Suficiente e necessário não são a mesma direção
+
+Na frase “Se a mensagem é urgente, então é encaminhada”, dizer $p\Rightarrow q$ é dizer que **ser urgente é suficiente** para o encaminhamento: sempre que $p$ vale, $q$ deve valer. O encaminhamento é **necessário** para uma mensagem urgente: não pode haver $p$ verdadeiro sem $q$. Isso não afirma que ser urgente seja necessário para encaminhar; uma mensagem de rotina também pode ser encaminhada por outro motivo.
+
+Veja um conjunto pequeno de registros **inventados**. Neste exemplo, o campo “encaminhada” indica apenas uma decisão registrada; não estamos medindo o desempenho de um filtro real.
+
+| Registro | Etiqueta | Encaminhada para análise? |
+|---|---|:---:|
+| A | urgente | sim |
+| B | rotina | sim |
+| C | revisar | não |
+
+Para cada registro, fixe a mensagem antes de avaliar $p$: “tem etiqueta urgente” e $q$: “foi encaminhada”. Em A obtemos V,V; em B, F,V; em C, F,F. **Nesse conjunto**, nenhuma mensagem urgente ficou sem encaminhamento, portanto os três registros são compatíveis com a regra $p\Rightarrow q$. O registro B mostra que encaminhamento não exige urgência: a frase com a ordem trocada, $q\Rightarrow p$, é falsa para B. Os três registros não bastam para afirmar que a regra vale para todas as mensagens possíveis; uma futura mensagem urgente e não encaminhada seria um contraexemplo.
+
+É útil separar três frases: a **conversa** $q\Rightarrow p$ troca a ordem (“se encaminhada, então urgente”); a **inversa** $\neg p\Rightarrow\neg q$ nega as duas partes sem trocar a ordem (“se não urgente, então não encaminhada”); a **contrapositiva** $\neg q\Rightarrow\neg p$ troca a ordem **e** nega as duas (“se não encaminhada, então não urgente”). Em B, $q\Rightarrow p$ e $\neg p\Rightarrow\neg q$ falham, embora $p\Rightarrow q$ seja V. Nenhuma dessas duas primeiras frases pode ser substituída automaticamente pela regra original.
+
+## Comparar colunas para conferir equivalências
+
+Há uma maneira de reconhecer a mesma regra em outra escrita. Na tabela abaixo, primeiro negamos $p$, depois calculamos $\neg p\lor q$ com o “ou” inclusivo. Na linha V,F, $\neg p$ e $q$ são F, portanto a disjunção é F. Nas linhas F,V e F,F, $\neg p$ é V, portanto a disjunção é V independentemente de $q$. A linha V,V também dá V por causa de $q$.
+
+| $p$ | $q$ | $p\Rightarrow q$ | $\neg p$ | $\neg p\lor q$ | $\neg q$ | $\neg q\Rightarrow\neg p$ | $q\Rightarrow p$ | $\neg p\Rightarrow\neg q$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| V | V | V | F | V | F | V | V | V |
+| V | F | F | F | F | V | F | V | V |
+| F | V | V | V | V | F | V | F | F |
+| F | F | V | V | V | V | V | V | V |
+
+Para a contrapositiva, observe especialmente V,F: $\neg q$ é V e $\neg p$ é F, então $\neg q\Rightarrow\neg p$ é F. Em F,V, seu antecedente $\neg q$ é F, logo ela é V. Nas outras duas linhas também é V, como mostra a tabela. Assim, nas **quatro** linhas, as colunas de $p\Rightarrow q$, $\neg p\lor q$ e $\neg q\Rightarrow\neg p$ coincidem. Chamamos duas expressões de **logicamente equivalentes** quando têm o mesmo valor para toda atribuição possível de valores às suas entradas. Escrevemos
+
+$$
+p\Rightarrow q\ \equiv\ \neg p\lor q\ \equiv\ \neg q\Rightarrow\neg p.
+$$
+
+O símbolo $\equiv$ aqui compara **expressões** em todas as linhas, não afirma que $p$ e $q$ sejam ambas verdadeiras. Esta conferência linha a linha é a justificativa exigida para essas equivalências. Já as colunas da conversa e da inversa têm F na linha F,V, enquanto a implicação original tem V; essa única linha basta para mostrar que não são equivalentes à original.
+
+Outro conectivo é $p\Leftrightarrow q$, lido “$p$ se, e somente se, $q$”. Ele diz que $p\Rightarrow q$ **e** $q\Rightarrow p$ devem valer: exige as duas direções. Por isso $p\Leftrightarrow q$ é V quando $p$ e $q$ têm o **mesmo** valor (V,V ou F,F), e F quando diferem (V,F ou F,V). Na situação dos registros inventados, B faz “urgente se e somente se encaminhada” ser F, pois foi encaminhada sem ser urgente. Não confunda $\Leftrightarrow$, que forma uma nova proposição com valor em cada linha, com $\equiv$, usado acima para registrar a igualdade das colunas de duas expressões em todas as linhas.
+
+## Negar uma frase inteira
+
+“Não é verdade que a mensagem é urgente **e** encaminhada” significa $\neg(p\land q)$. Basta que uma das duas condições falhe para negar a conjunção; logo a mesma condição pode ser escrita $\neg p\lor\neg q$. Já “não é verdade que ela é urgente **ou** encaminhada” nega o “ou” inclusivo: nenhuma das duas partes pode valer, portanto escrevemos $\neg p\land\neg q$. A tabela confere as duas traduções sem depender de intuição sobre a palavra “ou”.
+
+| $p$ | $q$ | $p\land q$ | $\neg(p\land q)$ | $\neg p\lor\neg q$ | $p\lor q$ | $\neg(p\lor q)$ | $\neg p\land\neg q$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| V | V | V | F | F | V | F | F |
+| V | F | F | V | V | V | F | F |
+| F | V | F | V | V | V | F | F |
+| F | F | F | V | V | F | V | V |
+
+Na primeira linha a conjunção é V, e sua negação é F; nas outras três, a conjunção é F e sua negação é V. A coluna de $\neg p\lor\neg q$ repete exatamente essa sequência. Para a disjunção, só F,F a torna F, de modo que sua negação só é V nessa linha; a coluna de $\neg p\land\neg q$ repete o resultado. Obtemos as duas formas simples das **leis de De Morgan**:
+
+$$
+\neg(p\land q)\equiv\neg p\lor\neg q,
+\qquad
+\neg(p\lor q)\equiv\neg p\land\neg q.
+$$
+
+Em ambas, negamos **cada** parte e trocamos o conectivo entre elas. Escrever $\neg p\land\neg q$ para negar $p\land q$ seria exigir que ambas falhassem, embora uma única falha já baste. Na aula seguinte, usaremos essas igualdades para comparar regras booleanas de decisão. A unidade I da ementa institucional prevê operadores, tabelas-verdade e equivalências lógicas (*Matemática Discreta para IA*, `discreta_ementa.pdf`, p. 1); os registros e o filtro deste texto são exemplos didáticos fictícios.
+
+## Fixação — resolva no caderno
+
+**Lista formativa (25 min de tentativa e 5 min de conferência, no bloco da aula).** Os registros citados são fictícios. Resolva no papel, justificando valores além de preencher letras; não é necessário software.
+
+1. Para proposições completas $p,q$ que podem assumir V/F, complete a coluna $p\Rightarrow q$ nos quatro pares V,V; V,F; F,V; F,F. Em cada linha explique se há ou não violação de “se $p$, então $q$”. Por que o resultado V quando $p$ é F não demonstra uma relação de causa e efeito?
+2. Na mesma ordem de quatro linhas, preencha as colunas $\neg p$, $\neg p\lor q$, $\neg q$ e $\neg q\Rightarrow\neg p$. Compare, linha por linha, $\neg p\lor q$ e $\neg q\Rightarrow\neg p$ com a coluna $p\Rightarrow q$ do item 1. Diga quais são logicamente equivalentes e explique pelo menos as linhas V,F e F,V.
+3. Considere somente esta tabela inventada: A tem etiqueta urgente e foi encaminhada; B tem etiqueta rotina e foi encaminhada; C tem etiqueta revisar e não foi encaminhada. Para cada registro, $p$ significa “tem etiqueta urgente” e $q$, “foi encaminhado”. Liste os pares $(p,q)$. Nesse conjunto, ser urgente é suficiente para ser encaminhado? O encaminhamento é necessário para ser urgente? Ser urgente é necessário para ser encaminhado? Indique o registro que decide a última resposta, calcule nele $q\Rightarrow p$ e $\neg p\Rightarrow\neg q$, e diga se a tabela comprova a regra $p\Rightarrow q$ para mensagens fora dela.
+4. Complete a coluna $p\Leftrightarrow q$ para V,V; V,F; F,V; F,F. Depois avalie “urgente se, e somente se, encaminhada” nos registros A, B e C do item 3. Em que o símbolo $\Leftrightarrow$ difere da afirmação de que duas expressões são logicamente equivalentes, indicada por $\equiv$?
+5. Complete, nas quatro linhas V,V; V,F; F,V; F,F, as colunas $\neg(p\land q)$, $\neg p\lor\neg q$, $\neg(p\lor q)$ e $\neg p\land\neg q$. Compare cada par de colunas para justificar as duas leis de De Morgan. Para a linha F,V, explique por que “não ($p$ ou $q$)” é F, mas “não ($p$ e $q$)” é V.

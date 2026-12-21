@@ -1,0 +1,74 @@
+---
+title: "Grafos: vértices, arestas e representação"
+---
+
+::: {.materiais}
+[<i class="bi bi-file-earmark-pdf"></i> Apostila em PDF](materiais/apostila/aula-14.pdf){.mat .mat-pdf target="_blank"}
+:::
+
+## Da prova à nova unidade
+
+Na aula 13, a prova pediu que se distinguissem etapas de alternativas, ordens de grupos e escolhas com restrições. Na devolutiva, consulte a correção individual quando estiver disponível: identifique em qual questão faltou justificar **o que estava sendo contado**, refaça essa justificativa no papel e confira-a com o comentário do docente. Se a correção ainda não foi liberada, registre uma dúvida sobre o método usado, sem consultar o gabarito reservado ao docente. A prova não exigiu grafos. Nesta aula, a pergunta muda: em vez de contar escolhas, queremos registrar quais estados de uma situação finita estão ligados diretamente a quais outros.
+
+## Pontos e ligações
+
+Imagine um esquema **inventado** para organizar cartões de teste de uma equipe. Há cinco estados identificados: I (início), C (conferência), R (revisão), F (finalização) e P (pendente). A equipe desenha ligações diretas entre I e C, I e R, C e R, C e F; por enquanto P não tem ligação. Os nomes designam estados, não etiquetas observadas por um sistema de IA. Podemos representar esse esquema por um **grafo não orientado** finito e simples:
+
+$$
+G=(V,E),\qquad V=\{I,C,R,F,P\},\qquad
+E=\{\{I,C\},\{I,R\},\{C,R\},\{C,F\}\}.
+$$
+
+O conjunto $V$ contém os **vértices**, isto é, os pontos identificados. O conjunto $E$ contém as **arestas**, cada uma uma ligação entre dois vértices distintos. As chaves internas $\{I,C\}$ indicam que a ligação não tem sentido de saída ou chegada: $\{I,C\}=\{C,I\}$. Já $(I,C)$, o par ordenado da aula 06, distingue a primeira posição da segunda e não é a escrita escolhida aqui para uma aresta não orientada. A palavra **simples** significa nesta aula que não há arestas de um vértice para ele mesmo nem várias cópias da mesma aresta entre dois vértices. Assim, $\{C,C\}$ não é uma aresta admitida e escrever $\{I,C\}$ duas vezes não cria duas ligações. Também não se deve confundir o rótulo C, que é um elemento de $V$, com $\{C,F\}$, que é um elemento de $E$.
+
+Podemos desenhar os mesmos dados no papel, colocando os cinco nomes em pontos e traçando exatamente quatro segmentos:
+
+```text
+    I
+   / \
+  R---C---F       P
+```
+
+O desenho não fixa a posição dos pontos: deslocar P ou curvar uma linha não altera as ligações registradas em $E$. P precisa aparecer mesmo sem linha, porque $P\in V$. Se olhássemos somente para as linhas, esqueceríamos esse vértice **isolado**. O desenho, a lista de arestas e $G=(V,E)$ descrevem o mesmo grafo quando preservam todos os vértices e exatamente as mesmas ligações.
+
+## Vizinhos, grau e lista de adjacência
+
+Dois vértices são **adjacentes**, ou vizinhos, quando há uma aresta entre eles. Por exemplo, I e R são vizinhos porque $\{I,R\}\in E$, mas I e F não são: $\{I,F\}\notin E$. A **lista de adjacência** registra, para cada vértice, seus vizinhos; ela não é outra coleção de arestas, mas outra maneira de ler as mesmas ligações:
+
+| Vértice | Vizinhos no grafo não orientado | Grau |
+|---|---|---:|
+| I | C, R | 2 |
+| C | I, R, F | 3 |
+| R | I, C | 2 |
+| F | C | 1 |
+| P | nenhum | 0 |
+
+O **grau** $d(v)$ de um vértice $v$ neste grafo simples não orientado é a quantidade de arestas que tocam esse vértice; como não há laços nem arestas repetidas, é também o número de seus vizinhos. Por isso $d(C)=3$ e $d(P)=0$. Na lista, I aparece entre os vizinhos de C e C aparece entre os de I: uma ligação não orientada deve constar nas duas linhas. Isso não significa duas arestas. Se somarmos os graus, obtemos $2+3+2+1+0=8$: cada uma das quatro arestas foi contada uma vez em cada extremidade, logo $8=2\cdot4$. Em qualquer grafo finito **não orientado e simples** desta aula, a mesma contagem por extremidades dá $\sum_{v\in V}d(v)=2|E|$. Não usamos essa soma para adivinhar ligações ausentes: primeiro conferimos quais pares constam em $E$.
+
+Uma lista de adjacência também permite reconstruir $E$: lemos I–C e I–R; na linha C, C–I já foi registrada, mas C–R e C–F são novas; nas outras linhas só reaparecem ligações conhecidas. Restam exatamente as quatro arestas escritas acima. Ao reconstruir o grafo, registre ainda todos os nomes das linhas em $V$, inclusive P.
+
+## Quando a direção importa
+
+Se uma regra diz que uma mudança pode ir de um estado a outro, mas não necessariamente voltar, as linhas recebem **setas**. Considere um segundo esquema inventado, agora um **grafo orientado** simples com $V_o=\{I,C,R,F\}$ e conjunto de arcos
+
+$$
+A_o=\{(I,C),(C,R),(R,C),(C,F)\}.
+$$
+
+O **arco** $(I,C)$ sai de I e entra em C. A escrita ordenada recupera a distinção da aula 06: $(C,R)$ e $(R,C)$ são dois arcos diferentes, ambos explicitamente presentes aqui. Não se pode inferir $(C,I)$ apenas de $(I,C)$. Neste exemplo também não há laços $(v,v)$ nem arcos repetidos. A lista de **saídas** é I: C; C: R, F; R: C; F: nenhuma. Para obter as entradas de C, procuramos os arcos que terminam em C: $(I,C)$ e $(R,C)$. Portanto C tem **grau de entrada 2** e **grau de saída 2**; I tem entrada 0 e saída 1. Em grafo não orientado, falamos apenas do grau contado pelas arestas; não se atribui sentido à aresta ao escrevê-la duas vezes na lista de vizinhos.
+
+Uma ligação direta informa apenas a presença de uma aresta ou de um arco. Saber se é possível ligar estados por várias ligações sucessivas e como procurar uma sequência dessas é assunto da aula 15. A ementa institucional inclui vértices, arestas, caminhos e busca na Unidade IV (*Matemática Discreta para IA*, `discreta_ementa.pdf`, p. 2); aqui tratamos apenas da representação e das ligações diretas. Os cartões e estados desta aula são exemplos didáticos originais, não resultados empíricos de IA.
+
+## Fixação — resolva no caderno
+
+**Lista formativa: 27 min de tentativa e 5 min de checagem no bloco.** Todas as situações são inventadas. Grafos desta lista são finitos e simples: sem laços nem ligações repetidas. Use papel; explique brevemente como verificou cada resposta.
+
+1. Um grafo **não orientado** tem $V=\{A,B,C,D,E\}$ e $E=\{\{A,B\},\{A,C\},\{B,C\},\{C,D\}\}$. Desenhe-o com todos os vértices. Quantos vértices e arestas há? Qual é isolado? Explique por que $\{A,B\}$ e $\{B,A\}$ não são duas arestas.
+
+2. No grafo do item 1, escreva a lista de adjacência completa, incluindo a linha do vértice isolado. Identifique os vizinhos de C e os de E. A e D são adjacentes? Justifique consultando $E$.
+
+3. Ainda no grafo do item 1, calcule o grau de cada vértice. Some os graus e compare com o dobro do número de arestas. Justifique a comparação pelas extremidades, sem tomar a lista de vizinhos como uma lista de arestas diferentes.
+
+4. Em outro esquema, **orientado**, os vértices são $W=\{A,B,C,D\}$ e os arcos são $T=\{(A,B),(B,A),(B,C),(C,D)\}$. Escreva para cada vértice a lista de destinos de saída (inclua quem não tem saída). Quais arcos chegam a B? Dê os graus de entrada e saída de B e de D. O arco $(C,B)$ existe? Explique a diferença entre $(A,B)$ e $(B,A)$.
+
+5. Uma pessoa recebeu a seguinte lista de vizinhos para um grafo **não orientado**: X: Y, Z; Y: X; Z: X; T: nenhum. Construa $V$ e $E$, calcule os graus e faça um desenho com todos os vértices. Um colega afirma que há quatro arestas “porque há quatro ocorrências de vizinhos”. Corrija a afirmação e diga por que T não pode ser omitido.

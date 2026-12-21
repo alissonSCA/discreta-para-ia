@@ -1,0 +1,54 @@
+---
+title: "Proposições, valores lógicos e frases abertas"
+---
+
+::: {.materiais}
+[<i class="bi bi-file-earmark-pdf"></i> Apostila em PDF](materiais/apostila/aula-01.pdf){.mat .mat-pdf target="_blank"}
+:::
+
+## Uma frase que podemos verificar
+
+Imagine uma pequena tabela inventada para testar um filtro de mensagens. Ela contém apenas três registros:
+
+| Mensagem | Etiqueta registrada |
+|---|---|
+| M1 | urgente |
+| M2 | rotina |
+| M3 | revisar |
+
+Considere a afirmação “M1 tem a etiqueta urgente”. A tabela permite conferir que ela é verdadeira. Já “M2 tem a etiqueta urgente” é falsa: a etiqueta de M2 é rotina. **As duas são proposições.** Chamamos de proposição uma afirmação com sentido determinado para a qual cabe um dos dois valores lógicos: verdadeiro (**V**) ou falso (**F**). Ser falsa não desqualifica uma frase como proposição. O que importa é que haja uma afirmação suficientemente definida para que ela seja verdadeira ou falsa.
+
+Podemos abreviar as duas afirmações, sem alterar seu significado:
+
+$$
+p:\ \text{“M1 tem a etiqueta urgente”}\quad(V),\qquad
+q:\ \text{“M2 tem a etiqueta urgente”}\quad(F).
+$$
+
+As letras $p$ e $q$ são nomes para **afirmações completas**, não nomes das mensagens; M1 e M2 continuam sendo os identificadores dos registros. Escrever apenas $p$ é útil quando a frase já foi definida. Uma letra isolada, sem definição, não informa ao leitor qual afirmação está sendo discutida.
+
+Uma pergunta como “M1 tem a etiqueta urgente?” pede uma resposta, mas não afirma que M1 tenha essa etiqueta. Uma ordem como “Marque M1 como urgente!” pede uma ação; ela tampouco afirma um fato que se possa classificar como V ou F. O ponto de interrogação ou o verbo no imperativo dão pistas, mas a decisão depende do que a frase faz: afirmar, perguntar ou mandar.
+
+## A entrada ainda não foi escolhida
+
+Compare “5 > 3” com “$x>3$”. A primeira afirma algo definido e é V. Na segunda, $x$ representa um número que ainda não foi escolhido. Se fixarmos $x=5$, a afirmação resultante “5 > 3” será V; se fixarmos $x=2$, “2 > 3” será F. Antes de fixar $x$, não atribuímos V ou F a $x>3$ como se fosse uma proposição completa. Chamamos esse tipo de expressão de **frase aberta**: seu valor depende da entrada ainda não especificada. Aqui basta pensar em números comuns para os quais a comparação faz sentido; em cada teste, dizemos qual número foi usado.
+
+O mesmo ocorre com “A mensagem $m$ tem a etiqueta urgente”, se $m$ ainda não identifica um registro. Com $m=\mathrm{M1}$, obtemos uma proposição V segundo a tabela; com $m=\mathrm{M3}$, obtemos uma proposição F. A letra $m$ é a entrada variável (uma mensagem), enquanto $p$ e $q$ nomeiam proposições já completas. Uma frase aberta não é “falsa porque falta informação”: sem entrada fixa, ela ainda não recebeu um valor lógico único.
+
+## Não saber não é o mesmo que deixar uma entrada livre
+
+Suponha que alguém tenha colocado **um cartão específico** em um envelope fechado, sem trocá-lo depois, e que cada cartão tenha uma única etiqueta registrada. A afirmação “O cartão que está nesse envelope tem a etiqueta urgente” é V ou F, embora quem está do lado de fora não saiba qual é o caso. Abrir o envelope revela o valor; não é o ato de abrir que cria esse valor. Aqui o objeto já está fixado, mesmo que seja desconhecido para nós. Em “a mensagem $m$ tem a etiqueta urgente”, ao contrário, $m$ ainda não escolhe objeto algum. Por isso, **valor desconhecido** e **entrada não fixada** são problemas diferentes.
+
+Também precisamos cuidar do sentido da frase. “Esta mensagem é importante” pode ser vaga se não foi dito qual mensagem é “esta” nem o que conta como “importante”. Não se deve chamar toda frase vaga de frase aberta, nem resolver a vagueza atribuindo-lhe automaticamente F. Podemos torná-la verificável: “M1 tem a etiqueta urgente na tabela acima” especifica a mensagem, o critério e o registro consultado. Nosso trabalho nesta aula é identificar quando já há uma afirmação definida, quando ainda precisamos escolher uma entrada e quando falta esclarecer o próprio enunciado.
+
+Na próxima aula, usaremos proposições como $p$ e $q$ para estudar formas de combinar afirmações. Nesta aula, não precisamos combinar condições: cada valor V ou F é examinado separadamente. A ementa institucional situa proposições no início da unidade de lógica matemática e álgebra booleana (*Matemática Discreta para IA*, `discreta_ementa.pdf`, p. 1); os registros e cartões desta aula são exemplos fictícios, não dados observados de um sistema real.
+
+## Fixação — resolva no caderno
+
+**Lista diagnóstica formativa, para fazer no bloco da aula (25 min de tentativa e 5 min de conferência).** Use somente a tabela fictícia M1–M3 das notas. Em cada item, justifique: uma frase falsa ainda pode ser proposição; perguntas e ordens não recebem V/F; uma frase aberta pede entrada. Não é necessário usar computador.
+
+1. Classifique cada frase como **proposição**, **pergunta**, **ordem** ou **frase aberta**. Se for proposição, dê seu valor V/F: (a) “M2 tem a etiqueta urgente”; (b) “M1 tem a etiqueta urgente?”; (c) “Registre a etiqueta de M3!”; (d) “A mensagem $m$ tem a etiqueta rotina”, com $m$ ainda não escolhida; (e) “M3 tem a etiqueta revisar”. Dê uma razão curta para cada escolha.
+2. Considere $x>3$, com $x$ ainda não fixado. É correto escrever V ou F ao lado da expressão nesse momento? Substitua $x$ por 5 e depois por 2; classifique o que resulta em cada caso e dê os valores lógicos.
+3. Um único cartão já foi colocado e mantido em um envelope fechado. Sua etiqueta registrada é urgente ou rotina, mas você não pode olhar dentro. A frase “O cartão no envelope tem a etiqueta urgente” é uma proposição, uma frase aberta ou nenhuma das duas? É possível saber seu valor apenas com os dados do enunciado? Explique a diferença entre essas duas perguntas.
+4. Alguém escreve “Esta mensagem é importante” sem apontar mensagem nem definir “importante”. Por que não é seguro atribuir V/F imediatamente nem chamá-la automaticamente de frase aberta como $m$ tem a etiqueta urgente? Reescreva uma afirmação verificável usando a tabela e dê seu valor.
+5. Defina $p$ como “M1 tem a etiqueta urgente” e $q$ como “M3 tem a etiqueta urgente”. Escreva os valores de $p$ e $q$, indique o que as letras representam e diga se a letra $m$, em “a mensagem $m$ tem a etiqueta urgente” sem entrada fixa, tem o mesmo papel de $p$.

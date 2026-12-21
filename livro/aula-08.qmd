@@ -1,0 +1,79 @@
+---
+title: "Oficina síncrona: relações, funções e revisão"
+---
+
+::: {.materiais}
+[<i class="bi bi-file-earmark-pdf"></i> Apostila em PDF](materiais/apostila/aula-08.pdf){.mat .mat-pdf target="_blank"}
+:::
+
+Esta oficina reúne decisões que fazemos sobre o **mesmo** conjunto de mensagens fictícias. Não são dados de um sistema real. Use papel para anotar uma justificativa antes de comparar com a resolução; calculadora comum é permitida, mas não é necessária. Em cada situação, pergunte primeiro qual é o objeto examinado: uma afirmação sobre uma mensagem, um conjunto de mensagens ou um par de objetos. A passagem de um tipo ao outro não elimina as condições que precisam ser verificadas.
+
+Trabalharemos com o universo e os campos das aulas anteriores:
+
+| Mensagem | Etiqueta | Pedido explícito de análise? |
+|---|---|:---:|
+| M1 | urgente | sim |
+| M2 | urgente | não |
+| M3 | rotina | sim |
+| M4 | revisar | não |
+
+Assim, $U=\{\mathrm{M1},\mathrm{M2},\mathrm{M3},\mathrm{M4}\}$, $A=\{\mathrm{M1},\mathrm{M2}\}$ é o conjunto das urgentes e $B=\{\mathrm{M1},\mathrm{M3}\}$ é o das que têm pedido. $\mathrm{M1}\in A$ fala de uma mensagem; $A\subseteq U$ compara conjuntos. Para uma mensagem **fixada** $m\in U$, chame $p(m)$ a afirmação “$m$ é urgente” e $q(m)$ a afirmação “$m$ tem pedido”. Só depois de escolher $m$ há valores V ou F; ao examinar uma linha, podemos abreviar para $p,q$. O “ou” em $p\lor q$ é inclusivo: V também quando ambas valem. $p\land q$ exige as duas. A negação de “$p$ ou $q$” é “não $p$ e não $q$”, isto é, $\neg(p\lor q)\equiv\neg p\land\neg q$; a equivalência foi conferida pelas quatro linhas de V/F na aula 03.
+
+## Situação 1 — Uma frase, um conjunto
+
+**Pergunta para tentar em dupla.** Em quais linhas da tabela vale “urgente ou com pedido”? E quais mensagens não atendem a nenhuma dessas condições? Liste também as mensagens urgentes sem pedido. Antes de ler a conta, marque V/F para $p,q$ em M1–M4.
+
+| Mensagem | $p$ | $q$ | $p\lor q$ | $\neg(p\lor q)$ |
+|---|:---:|:---:|:---:|:---:|
+| M1 | V | V | V | F |
+| M2 | V | F | V | F |
+| M3 | F | V | V | F |
+| M4 | F | F | F | V |
+
+M1 entra mesmo tendo as duas características; excluí-la seria tratar “ou” como exclusivo. A frase $p\lor q$, aplicada a cada mensagem, seleciona $A\cup B=\{\mathrm{M1},\mathrm{M2},\mathrm{M3}\}$. A negação seleciona $(A\cup B)^c=U\setminus(A\cup B)=\{\mathrm{M4}\}$. Podemos checar com De Morgan: $A^c=\{\mathrm{M3},\mathrm{M4}\}$, $B^c=\{\mathrm{M2},\mathrm{M4}\}$, logo $A^c\cap B^c=\{\mathrm{M4}\}$, exatamente o mesmo conjunto **neste U**. Por fim, “urgente sem pedido” é $A\setminus B=\{\mathrm{M2}\}$, enquanto $B\setminus A=\{\mathrm{M3}\}$. Trocar a ordem muda a pergunta. A conferência por quatro mensagens estabelece a igualdade destes conjuntos; a lei lógica de De Morgan depende da conferência de todas as combinações V/F, não de supor que quatro mensagens representem todos os universos.
+
+## Situação 2 — Pares e propriedades
+
+**Pergunta para tentar em grupo.** Sobre $X=\{a,b,c\}$, considere $K=\{(a,b),(b,a)\}\subseteq X\times X$. Cada par ordenado aponta do primeiro elemento ao segundo. Há uma volta em cada letra? Toda seta tem a inversa? Dois passos consecutivos têm a seta direta? Procure primeiro o par que uma resposta positiva exigiria.
+
+$K$ é uma **relação**, pois é um conjunto de pares do produto $X\times X$. Uma relação $T\subseteq X\times X$ é reflexiva em X quando contém $(x,x)$ para cada $x\in X$; K não é, pois falta $(a,a)$, entre outras voltas. É simétrica se $(x,y)\in T$ sempre implicar $(y,x)\in T$: K é, porque seus dois pares são inversos. É transitiva se, sempre que $(x,y),(y,z)\in T$, também $(x,z)\in T$: K não é, pois $(a,b),(b,a)\in K$, mas $(a,a)\notin K$. Uma relação pode passar em um teste e falhar em outro. Como contraste, $Q=\{(a,b),(b,c),(a,c)\}$ é transitiva: a única cadeia de dois passos é $a\to b\to c$, e a seta direta está presente; Q não é reflexiva nem simétrica. Aqui as duas posições pertencem a X; na relação de etiquetas a seguir, a primeira será mensagem e a segunda, categoria. Não inverta as posições.
+
+## Situação 3 — A relação dá uma saída a cada entrada?
+
+**Pergunta para tentativa individual.** Seja $C=\{\text{urgente},\text{rotina},\text{revisar}\}$. Compare as relações $R,S\subseteq U\times C$:
+
+$$
+R=\{(\mathrm{M1},\text{urgente}),(\mathrm{M2},\text{urgente}),(\mathrm{M3},\text{rotina}),(\mathrm{M4},\text{revisar})\},
+$$
+
+$$
+S=\{(\mathrm{M1},\text{urgente}),(\mathrm{M1},\text{revisar}),(\mathrm{M2},\text{urgente})\}.
+$$
+
+Percorra as **quatro** entradas do domínio declarado U, inclusive as que não aparecem nos pares. Uma função $f:U\to C$ precisa atribuir a cada entrada de U **exatamente uma** saída pertencente a C. R passa: M1 e M2 vão ambas a urgente, M3 a rotina, M4 a revisar; saídas compartilhadas por entradas diferentes são permitidas. Os pares de R descrevem $f$, com $f(\mathrm{M3})=\text{rotina}$ e imagem $f(U)=\{\text{urgente},\text{rotina},\text{revisar}\}=C$. S é relação, mas não função $U\to C$: M1 tem duas saídas diferentes, e M3 e M4 não têm nenhuma. Não basta que os pares escritos pertençam ao produto: o teste de função examina cada entrada de U.
+
+Mesmo uma função válida não precisa usar todas as saídas permitidas. Na tabela fictícia da aula 07, $D=\{\mathrm{T1},\mathrm{T2},\mathrm{T3},\mathrm{T4},\mathrm{T5}\}$, $E=\{\text{fila A},\text{fila B},\text{fila C}\}$ e $g:D\to E$ envia, nessa ordem, T1–T5 para fila A, fila B, fila A, fila B, fila A. Cada T tem um destino; $g(D)=\{\text{fila A},\text{fila B}\}$, mas o **contradomínio** continua E, com fila C. A imagem reúne saídas obtidas; o contradomínio declara saídas admitidas.
+
+## Situação 4 — Do teste lógico ao mapa de encaminhamento
+
+**Pergunta para tentar em dupla.** Uma regra didática, criada só para estas quatro mensagens, envia à saída “analisar” quem é urgente **ou** tem pedido; as demais vão a “aguardar”. Seja $F=\{\text{analisar},\text{aguardar},\text{revisar manualmente}\}$ o conjunto de saídas permitidas. Identifique o conjunto $H\subseteq U$ das mensagens enviadas a analisar e escreva os pares que descrevem $h:U\to F$. Há entrada sem saída? Qual é a imagem? Não confunda esta nova decisão com a etiqueta registrada em R.
+
+O teste $p(m)\lor q(m)$ dá V para M1, M2, M3 e F para M4, pela tabela da situação 1. Portanto $H=\{m\in U:p(m)\lor q(m)\text{ é V}\}=A\cup B=\{\mathrm{M1},\mathrm{M2},\mathrm{M3}\}\subseteq U$. Aplicar a regra a **todo** U produz
+
+$$
+\{(\mathrm{M1},\text{analisar}),(\mathrm{M2},\text{analisar}),(\mathrm{M3},\text{analisar}),(\mathrm{M4},\text{aguardar})\}\subseteq U\times F.
+$$
+
+Cada uma das quatro entradas tem uma só saída de F; logo esses pares definem $h:U\to F$. Sua imagem é $h(U)=\{\text{analisar},\text{aguardar}\}\subseteq F$: “revisar manualmente” é permitido, mas não é escolhido por esta regra. O conjunto H contém **entradas** que passam no teste; a imagem contém **saídas** efetivas. A distinção ajuda a não escrever $H=h(U)$, igualdade que nem compara conjuntos do mesmo tipo neste exemplo.
+
+A unidade II da ementa institucional inclui operações entre conjuntos, relações e funções discretas (*Matemática Discreta para IA*, `discreta_ementa.pdf`, p. 1); esta oficina também retoma a lógica da unidade I. Todos os registros e regras aqui são exemplos didáticos fictícios. *Fundamentos de Matemática Elementar*, volume 1, serve somente como indicação de nível; nem esse volume nem a referência aberta de Levin foram consultados para a oficina. A próxima aula inicia a contagem de escolhas, sem que precisemos antecipar suas fórmulas aqui.
+
+## Fixação — resolva no caderno
+
+**Folha formativa da própria oficina (25 min de tentativa; checagem inicial nos 4 min finais).** Todos os registros são fictícios. Use papel, com justificativas curtas; não se exige código. Nos itens 1, 2, 4 e 5, valem $U=\{\mathrm{M1},\mathrm{M2},\mathrm{M3},\mathrm{M4}\}$, $A=\{\mathrm{M1},\mathrm{M2}\}$ (urgentes), $B=\{\mathrm{M1},\mathrm{M3}\}$ (com pedido) e $C=\{\text{urgente},\text{rotina},\text{revisar}\}$. A tabela completa das notas determina os campos: M1 urgente/sim; M2 urgente/não; M3 rotina/sim; M4 revisar/não.
+
+1. Para cada $m\in U$, sejam $p(m)$: “m é urgente” e $q(m)$: “m tem pedido”. Registre os valores $(p,q)$ em M1–M4 e liste as mensagens que satisfazem $p\lor q$, o “ou” inclusivo. Liste as que satisfazem $\neg(p\lor q)$ e confira esta última lista por $A^c\cap B^c$, com complementos relativos a U. Explique o caso M1.
+2. Calcule $A\cap B$, $A\setminus B$, $B\setminus A$ e $A\cup B$. Diga se $\{\mathrm{M1}\}\subseteq A$ e se $\mathrm{M3}\in B$, justificando a diferença entre $\subseteq$ e $\in$.
+3. Em $X=\{a,b,c\}$, classifique $T=\{(a,a),(b,b),(c,c),(a,b)\}\subseteq X\times X$ como reflexiva, simétrica ou transitiva **em X**. Para cada falha, dê o par ausente; para cada propriedade que vale, confira as exigências sobre todos os pares relevantes, inclusive as voltas.
+4. Retome $R=\{(\mathrm{M1},\text{urgente}),(\mathrm{M2},\text{urgente}),(\mathrm{M3},\text{rotina}),(\mathrm{M4},\text{revisar})\}$ e $S=\{(\mathrm{M1},\text{urgente}),(\mathrm{M1},\text{revisar}),(\mathrm{M2},\text{urgente})\}$, relações de U em C. Qual define função $U\to C$? Justifique para cada entrada e calcule a imagem da função. Na tabela independente $g:D\to E$, com $D=\{\mathrm{T1},\ldots,\mathrm{T5}\}$, $E=\{\text{fila A},\text{fila B},\text{fila C}\}$ e saídas, nessa ordem, fila A, fila B, fila A, fila B, fila A, qual é a imagem de g? Ela precisa ser igual a E?
+5. Defina $H=\{m\in U:p(m)\lor q(m)\text{ é V}\}$ com as condições do item 1. Uma regra $h:U\to F$, $F=\{\text{analisar},\text{aguardar},\text{revisar manualmente}\}$, envia cada membro de H para analisar e cada membro de $U\setminus H$ para aguardar. Liste H, verifique $H\subseteq U$, escreva **todos** os pares de h e sua imagem. Por que nem H nem o contradomínio F são a imagem? Quem decide a saída de M4?

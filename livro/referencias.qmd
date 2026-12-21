@@ -1,0 +1,7 @@
+# Referências {.unnumbered}
+
+- ALENCAR, Alisson Sampaio de C. *Matemática Discreta para IA: apostila da disciplina*. 20 aulas. Disponível neste livro, aula a aula.
+- DEISENROTH, M. P.; FAISAL, A. A.; ONG, C. S. *Mathematics for Machine Learning*. Cambridge University Press, 2020. Disponível gratuitamente em [mml-book.github.io](https://mml-book.github.io/).
+- GÉRON, A. *Mãos à obra: aprendizado de máquina com Scikit-Learn, Keras e TensorFlow*. 3. ed. Alta Books, 2024.
+- GOODFELLOW, I.; BENGIO, Y.; COURVILLE, A. *Deep Learning*. MIT Press, 2016. Disponível em [deeplearningbook.org](https://www.deeplearningbook.org/).
+- RUSSELL, S.; NORVIG, P. *Inteligência artificial: uma abordagem moderna*. 4. ed. GEN LTC, 2022.

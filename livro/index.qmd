@@ -1,0 +1,61 @@
+---
+toc: false
+---
+
+# Apresentação {.unnumbered}
+
+::: {.hero}
+A matemática das escolhas, das regras e das ligações que sustenta algoritmos e modelos de Inteligência Artificial: de proposições e conjuntos a contagem, grafos, árvores de decisão e probabilidade.
+
+[Começar pela Aula 1](aula-01.qmd){.btn .btn-primary .btn-lg}
+:::
+
+Material da disciplina do Curso Superior em Inteligência Artificial do IFCE, oferecido em parceria com a Universidade Aberta do Brasil (UAB). Os exemplos vêm de situações pequenas ligadas à IA: regras para filtrar mensagens, etiquetas de dados, escolha de atributos, busca de caminhos e árvores de decisão. Cada aula traz exemplos e exercícios de fixação para fazer no caderno, sem necessidade de programar.
+
+## As cinco unidades
+
+::: {.unidades}
+::: {.unidade .u1}
+[Unidade 1 · Aulas 1 a 4]{.tag}
+
+[Lógica matemática e álgebra booleana](aula-01.qmd){.card-title}
+
+Proposições, conectivos, tabelas-verdade, equivalências e regras de decisão.
+:::
+
+::: {.unidade .u2}
+[Unidade 2 · Aulas 5 a 8]{.tag}
+
+[Conjuntos, relações e funções](aula-05.qmd){.card-title}
+
+Operações com conjuntos, pares ordenados, relações e funções discretas.
+:::
+
+::: {.unidade .u3}
+[Unidade 3 · Aulas 9 a 13]{.tag}
+
+[Análise combinatória](aula-09.qmd){.card-title}
+
+Princípios da contagem, permutações, arranjos e combinações.
+:::
+
+::: {.unidade .u4}
+[Unidade 4 · Aulas 14 a 17]{.tag}
+
+[Grafos e árvores](aula-14.qmd){.card-title}
+
+Vértices e arestas, caminhos, busca em largura e em profundidade, árvores de decisão.
+:::
+
+::: {.unidade .u5}
+[Unidade 5 · Aulas 18 a 20]{.tag}
+
+[Probabilidade](aula-18.qmd){.card-title}
+
+Espaços finitos, união e complemento, probabilidade condicional.
+:::
+:::
+
+## Como usar este livro
+
+Cada aula é um capítulo. No topo de cada um ficam os materiais da aula: a apostila em PDF e, quando houver, os slides e a videoaula. Quando um slide ou uma videoaula cobre mais de uma aula, o link fica na última delas. Logo abaixo vem o texto da aula, com exercícios de fixação. A busca, no alto da barra lateral, encontra qualquer termo no livro inteiro.

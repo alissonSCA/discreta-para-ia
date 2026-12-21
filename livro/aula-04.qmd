@@ -1,0 +1,88 @@
+---
+title: "Álgebra booleana e regras de decisão"
+---
+
+::: {.materiais}
+[<i class="bi bi-file-earmark-pdf"></i> Apostila em PDF](materiais/apostila/aula-04.pdf){.mat .mat-pdf target="_blank"}
+[<i class="bi bi-easel"></i> Slides](materiais/slides/aula-03-04.html){.mat .mat-slides target="_blank"}
+:::
+
+## Fixar a mensagem antes de avaliar a regra
+
+Uma equipe montou quatro mensagens **fictícias** para testar uma regra de encaminhamento. Há dois campos independentes: a etiqueta registrada e a presença de um pedido explícito de análise no texto. Neste exemplo, cada mensagem tem uma única etiqueta. Os campos foram escolhidos para ilustrar possibilidades lógicas, não para representar a frequência de mensagens reais.
+
+| Mensagem | Etiqueta | Contém pedido explícito de análise? |
+|---|---|:---:|
+| M1 | urgente | sim |
+| M2 | urgente | não |
+| M3 | rotina | sim |
+| M4 | revisar | não |
+
+Fixada uma mensagem, escrevemos $p$ para “a mensagem tem etiqueta urgente” e $q$ para “a mensagem contém pedido explícito de análise”. Antes de escolher a mensagem, essas frases dependem da entrada; depois de escolher M2, por exemplo, $p=\mathrm V$ e $q=\mathrm F$. Cada regra formada com $p,q$ devolve V ou F **para a mensagem escolhida**. Nesta aula, V significa que a regra manda encaminhar; F, que não manda encaminhar. Isso descreve uma decisão definida por nós, não uma classificação feita por um modelo treinado.
+
+Já sabemos que $p\land q$ só é V se ambas as condições valerem; $p\lor q$ é V se pelo menos uma valer, inclusive quando ambas valem. $\neg p$ inverte o valor. Uma tabela-verdade percorre as quatro atribuições possíveis a $p,q$; aqui, por construção, cada uma também aparece em uma das quatro mensagens, mas **não** é necessário ter uma mensagem de cada tipo para verificar uma equivalência. Duas expressões são equivalentes, $X\equiv Y$, se suas colunas coincidirem em **todas** as atribuições, e não apenas nas mensagens examinadas.
+
+## Condições que não alteram uma decisão
+
+Suponha que se tenha escrito “encaminhar se a mensagem é urgente **e** se uma condição obrigatória já vale”. Chamemos de $\mathrm V$ a condição sempre verdadeira. Com M2, $p\land\mathrm V=\mathrm V\land\mathrm V=\mathrm V$; com M3, $p\land\mathrm V=\mathrm F\land\mathrm V=\mathrm F$. A condição adicional nunca muda a resposta: $p\land\mathrm V\equiv p$. De modo semelhante, acrescentar ao “ou” uma condição sempre falsa, $\mathrm F$, não muda nada: $p\lor\mathrm F\equiv p$. São as **identidades** para “e” e “ou”. Aqui $\mathrm V$ e $\mathrm F$ são valores constantes, não novas mensagens. A verificação completa requer apenas os dois valores possíveis de $p$:
+
+| $p$ | $p\land\mathrm V$ | $p\lor\mathrm F$ | $p$ |
+|:---:|:---:|:---:|:---:|
+| V | V | V | V |
+| F | F | F | F |
+
+Outra regra para encaminhar poderia dizer “a mensagem é urgente **ou** é urgente e contém um pedido”: $R=p\lor(p\land q)$. Para M1, ambas as partes valem. Para M2, a segunda parte falha, mas a primeira vale: ainda encaminhamos. Para M3 e M4, a primeira parte falha; a segunda também não pode valer, pois exige $p$. Assim, o teste adicional $q$ não acrescenta mensagens à decisão “encaminhar se urgente”. A tabela verifica a **absorção** sem depender só desses quatro registros:
+
+| $p$ | $q$ | $p\land q$ | $p\lor(p\land q)$ | $p$ |
+|:---:|:---:|:---:|:---:|:---:|
+| V | V | V | V | V |
+| V | F | F | V | V |
+| F | V | F | F | F |
+| F | F | F | F | F |
+
+As duas últimas colunas são iguais nas quatro linhas, portanto $p\lor(p\land q)\equiv p$. A explicação curta é: se $p$ já vale, o “ou” já vale; se $p$ não vale, $p\land q$ não pode salvá-lo. Os parênteses indicam que calculamos primeiro $p\land q$. Não podemos retirar ou deslocar parênteses sem conferir o que a nova escrita diz: $(p\lor p)\land q$, por exemplo, exige $q$, ao contrário de $p\lor(p\land q)$. Na linha $p=\mathrm V,q=\mathrm F$, a primeira expressão dá F e a segunda dá V.
+
+## Negar a regra inteira
+
+Uma segunda regra, $T=\neg(p\lor q)$, encaminha apenas mensagens que **não** são urgentes **nem** contêm pedido de análise. Negar “urgente ou com pedido” não é somente negar “urgente”: mesmo uma mensagem não urgente pode ter pedido, como M3. Na aula 03, a tabela de quatro linhas justificou as duas leis de De Morgan:
+
+$$
+\neg(p\land q)\equiv\neg p\lor\neg q,
+\qquad
+\neg(p\lor q)\equiv\neg p\land\neg q.
+$$
+
+Ao negar a expressão inteira, negamos **as duas** partes e trocamos o conectivo entre elas. A primeira igualdade diz que “não ocorreram as duas condições juntas” admite pelo menos uma falha; a segunda diz que “não ocorreu nenhuma das duas” exige ambas as falhas. Assim, $T$ pode ser escrita como $U=\neg p\land\neg q$, mas não como $\neg p\lor\neg q$. Na linha V,F, por exemplo, $\neg(p\lor q)=\mathrm F$, enquanto $\neg p\lor\neg q=\mathrm V$. Uma linha diferente já refuta essa substituição incorreta.
+
+## Duas formas de um filtro, uma decisão em cada linha
+
+A tabela seguinte testa as regras $R=p\lor(p\land q)$ e $S=p$, além de $T=\neg(p\lor q)$ e $U=\neg p\land\neg q$. Preenchemos primeiro $p\land q$ e $p\lor q$; depois calculamos as expressões completas. Por exemplo, em M3 temos F,V: $p\land q=\mathrm F$, logo $R=\mathrm F\lor\mathrm F=\mathrm F$; já $p\lor q=\mathrm V$, logo $T=\mathrm F$. Na mesma linha, $U=\mathrm V\land\mathrm F=\mathrm F$.
+
+| Mensagem | $p$ | $q$ | $p\land q$ | $R$ | $S$ | $p\lor q$ | $T$ | $U$ |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| M1 | V | V | V | V | V | V | F | F |
+| M2 | V | F | F | V | V | V | F | F |
+| M3 | F | V | F | F | F | V | F | F |
+| M4 | F | F | F | F | F | F | V | V |
+
+As colunas $R,S$ coincidem e as colunas $T,U$ também. Como a tabela cobre todas as quatro combinações de duas condições booleanas, confirma que as duas formas de cada regra têm a mesma decisão **para qualquer par V/F**, não só para M1–M4. $R$ encaminha M1 e M2; $T$ encaminha apenas M4. As duas regras $R$ e $T$ não são equivalentes entre si: em M1 já diferem. Simplificar a escrita não é trocar o critério de encaminhamento.
+
+**Extensão opcional em Python (não necessária para a atividade):** as três linhas abaixo apenas verificam o caso de M2. `True` corresponde a V, `False` a F; `and` representa “e” e `or`, “ou”, quando operam aqui sobre esses valores booleanos simples. Os parênteses mantêm visível a parte calculada primeiro.
+
+```python
+p = True
+q = False
+print(p or (p and q), p)
+```
+
+As duas expressões impressas valem `True` para M2. **Alternativa completa no papel:** escreva $p=\mathrm V,q=\mathrm F$; então $p\land q=\mathrm F$, $p\lor(p\land q)=\mathrm V\lor\mathrm F=\mathrm V$ e $p=\mathrm V$. Para saber se as regras são equivalentes, ainda é preciso conferir as outras três linhas da tabela; executar um único caso não prova equivalência. A ementa institucional inclui álgebra booleana e aplicações em programação (*Matemática Discreta para IA*, `discreta_ementa.pdf`, p. 1). O código e as mensagens acima são exemplos didáticos criados para esta aula.
+
+## Fixação — resolva no caderno
+
+**Lista formativa (26 min de tentativa e 5 min de conferência no bloco).** Use apenas as mensagens fictícias das notas quando a questão citar M1–M4. Para as identidades e equivalências, considere $p,q$ proposições booleanas que podem assumir V/F em qualquer combinação. Justifique, não apenas marque a letra; não é necessário programar.
+
+1. Fixe M2 e depois M4. Em cada uma, escreva os valores de $p,q$ e avalie $p\land\mathrm V$ e $p\lor\mathrm F$. Complete também os dois casos possíveis de $p$ em uma pequena tabela e diga por que as duas expressões são equivalentes a $p$.
+2. Compare $R=p\lor(p\land q)$ com $S=p$. Complete, para V,V; V,F; F,V; F,F, as colunas $p\land q$, $R$ e $S$. As regras são equivalentes? Indique quais mensagens M1–M4 cada uma encaminha e explique por que $q$ não acrescenta nenhuma mensagem à regra $R$.
+3. Uma colega escreve $H=(p\lor p)\land q$ no lugar de $R=p\lor(p\land q)$, alegando que os parênteses não afetam a decisão. Calcule $H$ e $R$ para $p=\mathrm V,q=\mathrm F$. Há equivalência? Identifique a mensagem correspondente e interprete a diferença de encaminhamento.
+4. Traduza “não é verdade que a mensagem é urgente **ou** contém pedido explícito de análise” de duas maneiras equivalentes: uma com negação fora de parênteses e outra negando cada condição. Complete as colunas das duas formas para V,V; V,F; F,V; F,F e diga quais M1–M4 seriam encaminhadas por essa regra. Um colega propõe $\neg p\lor\neg q$ para a mesma frase: encontre uma linha que refuta essa proposta e explique a troca correta de conectivo. Escreva também, sem nova tabela, a forma de De Morgan de $\neg(p\land q)$ e explique em palavras a diferença entre negar “e” e negar “ou”.
+5. Para uma mensagem com $p=\mathrm V,q=\mathrm F$, calcule no papel os dois resultados de `p or (p and q)` e `p`, interpretando V como `True` e F como `False`. Esses dois resultados bastam para demonstrar equivalência para qualquer mensagem? Explique como verificar a afirmação geral, sem executar código.

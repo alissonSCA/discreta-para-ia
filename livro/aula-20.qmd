@@ -1,0 +1,92 @@
+---
+title: "Guia de estudo: revisão para a Prova 2"
+---
+
+::: {.materiais}
+[<i class="bi bi-file-earmark-pdf"></i> Apostila em PDF](materiais/apostila/aula-20.pdf){.mat .mat-pdf target="_blank"}
+:::
+
+Este capítulo reúne as ideias das Aulas 18 e 19 para você estudar antes da Prova 2, que é presencial, individual e trata de probabilidade e de probabilidade condicional. A contagem das Aulas 9 a 12 aparece só como ferramenta. Refaça os exemplos no caderno antes de tentar os exercícios. Todos os sorteios e registros são inventados.
+
+## 1. Comece pelo espaço amostral
+
+O **espaço amostral** $S$ é o conjunto de todos os resultados possíveis do sorteio. Um **evento** é uma parte de $S$. Se $S$ é finito e não vazio, e se todos os resultados têm a mesma chance, então
+
+$$
+P(E)=\frac{|E|}{|S|}.
+$$
+
+O denominador conta **resultados sorteáveis**, não tipos nem etiquetas. Se uma caixa tem cartões de três cores, a chance de uma cor só é $1/3$ quando as três cores têm a mesma quantidade de cartões.
+
+::: {.callout-tip title="Exemplo resolvido"}
+Uma caixa tem dez fichas distintas: cinco azuis, três verdes e duas cinza. Sorteia-se uma ficha, todas com a mesma chance. A probabilidade de sair verde é $3/10$. O denominador é 10, o número de fichas, e não 3, o número de cores.
+:::
+
+Toda probabilidade fica entre 0 e 1. O evento impossível tem probabilidade 0, e o evento certo tem probabilidade 1.
+
+## 2. Complemento e união
+
+O complemento $E^c$ reúne os resultados de $S$ que não estão em $E$. Como os dois juntos formam $S$, sem repetição, vale $P(E^c)=1-P(E)$.
+
+Para “$A$ ou $B$”, com o “ou” inclusivo, somar as duas probabilidades conta a interseção duas vezes. Por isso descontamos:
+
+$$
+P(A\cup B)=P(A)+P(B)-P(A\cap B).
+$$
+
+::: {.callout-tip title="Exemplo resolvido"}
+Das dez fichas anteriores, têm um furo duas azuis, uma verde e nenhuma cinza. Seja $A$ “azul” e $F$ “com furo”. Temos $P(A)=5/10$, $P(F)=3/10$ e $P(A\cap F)=2/10$. Então $P(A\cup F)=5/10+3/10-2/10=6/10$. Contando direto: cinco azuis mais a verde com furo dão seis fichas.
+:::
+
+## 3. Quando o resultado é um grupo
+
+Se o sorteio é de um grupo de $k$ objetos, sem ordem e sem reposição, os resultados são grupos. O espaço amostral tem $\binom nk$ elementos, desde que todos os grupos tenham a mesma chance. Para “ao menos um”, muitas vezes é mais fácil contar o complemento, “nenhum”.
+
+::: {.callout-tip title="Exemplo resolvido"}
+De seis mensagens distintas, duas são spam. Sorteia-se um grupo de duas mensagens. Há $\binom62=15$ grupos. Sem nenhum spam, há $\binom42=6$. A chance de o grupo ter ao menos um spam é $1-6/15=9/15=3/5$.
+:::
+
+## 4. Informação nova: probabilidade condicional
+
+Saber que $B$ aconteceu elimina os resultados fora de $B$. A pergunta passa a ser feita dentro de $B$:
+
+$$
+P(A\mid B)=\frac{P(A\cap B)}{P(B)},\qquad P(B)>0.
+$$
+
+Quando os resultados têm a mesma chance, isso é o mesmo que $|A\cap B|/|B|$. À direita da barra fica o que já se sabe. À esquerda fica o que se pergunta. Se $P(B)=0$, a probabilidade condicional **não está definida**; ela não é zero.
+
+::: {.callout-tip title="Exemplo resolvido"}
+Nas dez fichas, sabemos que a ficha sorteada tem furo. Sobram três candidatas, duas delas azuis: $P(A\mid F)=2/3$. Trocando a ordem, sabemos que a ficha é azul. Sobram cinco candidatas, duas com furo: $P(F\mid A)=2/5$. O numerador é o mesmo, mas o denominador mudou.
+:::
+
+::: {.callout-warning title="Atenção"}
+$P(A\mid B)$ e $P(B\mid A)$ respondem a perguntas diferentes. Antes da conta, escreva em palavras o que já se sabe e o que se quer descobrir.
+:::
+
+## 5. Ler a condição em uma tabela
+
+Em uma tabela de contagens, a condição escolhe a linha ou a coluna, e o total dela vira o novo denominador.
+
+| | Alarme | Sem alarme | Total |
+|---|---:|---:|---:|
+| Com defeito | 6 | 2 | 8 |
+| Sem defeito | 4 | 28 | 32 |
+| Total | 10 | 30 | 40 |
+
+::: {.callout-tip title="Exemplo resolvido"}
+Sorteia-se um dos 40 registros inventados. Antes de qualquer informação, $P(\text{defeito})=8/40=1/5$. Sabendo que houve alarme, olhamos a coluna de total 10: $P(\text{defeito}\mid\text{alarme})=6/10=3/5$. Sabendo que há defeito, olhamos a linha de total 8: $P(\text{alarme}\mid\text{defeito})=6/8=3/4$.
+:::
+
+Esses números descrevem apenas o sorteio nesta tabela inventada. Eles não medem um sistema real.
+
+## Fixação — resolva no caderno
+
+Em cada item, liste ou descreva o espaço amostral e explique o denominador. Frações exatas bastam.
+
+1. Uma urna tem doze bolas distintas: quatro vermelhas, cinco pretas e três brancas. Sorteia-se uma. Calcule a chance de sair preta, a de não sair preta e a de sair vermelha ou branca. Por que duas dessas respostas coincidem?
+2. Nove mensagens distintas são numeradas de 1 a 9. As de 1 a 5 têm link, e as de 5 a 7 têm anexo. Sorteia-se uma. Calcule a chance de ter link ou anexo de dois modos: listando e pela fórmula da união.
+3. Na situação do item 2, calcule $P(\text{anexo}\mid\text{link})$ e $P(\text{link}\mid\text{anexo})$. Diga em palavras o que cada uma pergunta.
+4. Use a tabela da seção 5. Calcule $P(\text{sem defeito}\mid\text{alarme})$ e $P(\text{alarme}\mid\text{sem defeito})$. Qual das duas ajuda a decidir se vale a pena investigar um alarme?
+5. De sete mensagens distintas, três são spam. Sorteia-se um grupo de duas. Qual é a chance de o grupo não ter spam? E de ter ao menos um?
+6. No item 1, seja $B$ o evento “sair uma bola azul”. É possível calcular $P(\text{preta}\mid B)$? Justifique.

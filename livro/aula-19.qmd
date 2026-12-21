@@ -1,0 +1,75 @@
+---
+title: "Probabilidade condicional e informação nova"
+---
+
+::: {.materiais}
+[<i class="bi bi-file-earmark-pdf"></i> Apostila em PDF](materiais/apostila/aula-19.pdf){.mat .mat-pdf target="_blank"}
+[<i class="bi bi-easel"></i> Slides](materiais/slides/aula-19.html){.mat .mat-slides target="_blank"}
+:::
+
+## Uma informação restringe os resultados possíveis
+
+Retomemos o sorteio de **um** cartão entre seis cartões fictícios distintos, todos com a mesma chance: $S=\{\mathrm{U1},\mathrm{U2},\mathrm{U3},\mathrm{R1},\mathrm{R2},\mathrm{V1}\}$. Os três U são urgentes, os dois R são de rotina e V1 é para revisar. Antes de saber qualquer coisa sobre o resultado, a chance de o cartão ser urgente é $3/6=1/2$. Essa fração tem seis no denominador porque qualquer um dos seis cartões pode sair.
+
+Suponha que o sorteio já tenha ocorrido e recebamos a informação: “o cartão é urgente **ou** para revisar”. Não fazemos outro sorteio nem alteramos as chances originalmente atribuídas aos cartões. Chamemos $A=\{\mathrm{U1},\mathrm{U2},\mathrm{U3}\}$ o evento que queremos investigar, “urgente”, e $B=\{\mathrm{U1},\mathrm{U2},\mathrm{U3},\mathrm{V1}\}$ o evento que a informação garante, “urgente ou revisar”. Os cartões R1 e R2 deixam de ser candidatos à luz de B. Dos quatro cartões de B, três pertencem também a A. Portanto,
+
+$$
+P(A\mid B)=\frac34.
+$$
+
+Lemos $P(A\mid B)$ como “probabilidade de A **dado** B”: B é a **condição conhecida**, à direita da barra; A é o **evento perguntado**, à esquerda. O denominador quatro conta os cartões compatíveis com a informação, e o numerador três conta os que satisfazem simultaneamente a informação e a pergunta. O número $3/4$ descreve este sorteio condicionado, não a frequência de mensagens urgentes em uma empresa nem a confiança de um sistema de IA.
+
+Podemos conferir a contagem usando probabilidades calculadas no sorteio original. A interseção $A\cap B=\{\mathrm{U1},\mathrm{U2},\mathrm{U3}\}$ significa “A **e** B”; logo $P(A\cap B)=3/6$, enquanto $P(B)=4/6$. A regra de probabilidade condicional dá
+
+$$
+P(A\mid B)=\frac{P(A\cap B)}{P(B)}
+=\frac{3/6}{4/6}=\frac34.
+$$
+
+O quociente compara a chance de “A e B” com a chance de B; não se substitui o denominador por $P(A)$. A regra exige $P(B)>0$. Se B fosse impossível, por exemplo $B=\varnothing$ neste sorteio, não restaria cartão compatível e teríamos uma divisão por zero: $P(A\mid B)$ **não está definida**. Para eventos de um espaço finito com resultados equiprováveis e $B\ne\varnothing$, as frações com denominador $|S|$ se cancelam:
+
+$$
+P(A\mid B)=\frac{|A\cap B|/|S|}{|B|/|S|}
+=\frac{|A\cap B|}{|B|}.
+$$
+
+Assim, contar dentro de B e aplicar a fórmula geral são dois caminhos para a mesma resposta **neste sorteio uniforme**. Quando os resultados não são equiprováveis, a regra com probabilidades continua valendo para $P(B)>0$, mas apenas contar elementos de B não basta.
+
+## A ordem da pergunta importa
+
+Troquemos as posições sem mudar A nem B. Em $P(B\mid A)$, a informação conhecida é agora “urgente”: só U1, U2 e U3 permanecem possíveis. Todos os três são “urgente ou revisar”, de modo que
+
+$$
+P(B\mid A)=\frac{|A\cap B|}{|A|}=\frac33=1,
+\qquad P(A\mid B)=\frac34.
+$$
+
+A interseção é a mesma nos dois cálculos, mas as condições têm tamanhos diferentes. Uma chance igual a 1 aqui expressa que todo cartão urgente pertence a B; não autoriza trocar a ordem em outras perguntas.
+
+As estrelas da aula 18 oferecem uma segunda condição: somente U2, R1 e V1 têm estrela. Denotemos por $E=\{\mathrm{U2},\mathrm{R1},\mathrm{V1}\}$ “com estrela”. Se sabemos que o cartão tem estrela e perguntamos se é urgente, $A\cap E=\{\mathrm{U2}\}$; há um urgente entre três estrelados, portanto $P(A\mid E)=1/3$. Se sabemos que é urgente e perguntamos se tem estrela, há um estrelado entre três urgentes: $P(E\mid A)=1/3$. A coincidência numérica ocorre porque $|A|=|E|=3$; **não** é uma regra de troca da condição. Em ambos os casos a interseção sem informação adicional tem probabilidade $1/6$, diferente da fração condicionada $1/3$.
+
+## Uma tabela de registros hipotéticos
+
+Uma tabela também pode registrar dois atributos. Considere **20 registros inventados**, cada um com um identificador distinto. Para esta pergunta, sorteia-se uniformemente **um dos 20 registros**; não se está estimando a distribuição de dados reais. “Urgente” e “com estrela” são atributos que podem coexistir. A tabela apresenta contagens de registros:
+
+| | Com estrela | Sem estrela | Total |
+|---|---:|---:|---:|
+| Urgente | 4 | 6 | 10 |
+| Não urgente | 3 | 7 | 10 |
+| Total | 7 | 13 | 20 |
+
+Se a informação é “com estrela”, a coluna correspondente, de total 7, vira o conjunto de candidatos. Desses sete registros, quatro são urgentes: $P(\text{urgente}\mid\text{estrela})=4/7\approx0{,}571$. Pela fórmula, $(4/20)/(7/20)=4/7$. Se a informação é “urgente”, usamos a linha de total 10 e obtemos $P(\text{estrela}\mid\text{urgente})=4/10=0{,}4$. O 20 é o denominador das chances antes da condição; o 7 ou o 10 é o denominador **depois** de fixar a condição indicada. A aproximação $0{,}571$ está arredondada a três casas decimais; $4/7$ é a resposta exata.
+
+Os números da tabela são construídos para exercitar leitura de contagens sob sorteio uniforme de registros. Uma tabela observada de verdade poderia fornecer contagens de uma amostra, mas não permitiria, por si só, afirmar que esta distribuição vale para toda uma população ou que mede o desempenho de um modelo. Nesta aula, todas as frações da tabela dizem respeito somente ao experimento hipotético declarado.
+
+A ementa institucional (*Matemática Discreta para IA*, `discreta_ementa.pdf`, pp. 1–2) trata de conjuntos e contagem, mas não enumera probabilidade; as aulas 18–19 são o acréscimo solicitado pelo docente. *Fundamentos de Matemática Elementar*, volume 5, é referência indicada de nível, não fonte consultada para os exemplos e as contas desta aula.
+
+## Fixação — resolva no caderno
+
+**Lista formativa da aula 19.** Nos itens 1, 2 e 5, sorteia-se uniformemente um cartão entre os seis cartões fictícios de $S=\{\mathrm{U1},\mathrm{U2},\mathrm{U3},\mathrm{R1},\mathrm{R2},\mathrm{V1}\}$. U significa urgente, R rotina e V revisar, uma etiqueta por cartão; apenas U2, R1 e V1 têm estrela. Indique em cada condicional qual é a informação conhecida e justifique o denominador. Frações exatas bastam.
+
+1. Sejam A “urgente” e B “urgente ou revisar”. Liste B e $A\cap B$; calcule $P(A\mid B)$ pela contagem dentro de B **e** pela regra $P(A\cap B)/P(B)$. Compare com $P(A)$ antes de receber a informação.
+2. Com A e B do item 1, calcule $P(B\mid A)$ e interprete o resultado. Se C é “urgente **e** rotina” no mesmo sorteio, é possível calcular $P(A\mid C)$? Explique, sem atribuir zero à expressão.
+3. Seja E “com estrela”. Calcule $P(\text{revisar}\mid E)$ e $P(E\mid\text{revisar})$; em cada caso escreva o conjunto ao qual se restringe o sorteio. Compare também $P(A\mid E)$ com $P(A\cap E)$, sendo A “urgente”.
+4. **Outro experimento:** a tabela das notas descreve 20 registros **inventados e distintos** (4 urgentes com estrela, 6 urgentes sem estrela, 3 não urgentes com estrela, 7 não urgentes sem estrela). Sorteie uniformemente um registro. Calcule $P(\text{urgente}\mid\text{estrela})$ por contagem e pela regra com probabilidades sobre 20; calcule $P(\text{estrela}\mid\text{urgente})$. Diga se essas frações demonstram a frequência de casos reais ou o desempenho de um modelo.
+5. **Minirrevisão para a aula 20:** no sorteio original de cartões, sejam A “urgente” e E “com estrela”. Calcule $P(A^c)$, $P(A\cup E)$ e $P(A\mid E^c)$, indicando as listas de resultados que justificam cada numerador e denominador. Confira a união pela regra que desconta a interseção; indique por que $P(A\mid E^c)$ está definida. Não é necessário usar nenhuma fórmula de combinatória nem de Bayes.

@@ -1,0 +1,54 @@
+---
+title: "Permutações e fatorial"
+---
+
+::: {.materiais}
+[<i class="bi bi-file-earmark-pdf"></i> Apostila em PDF](materiais/apostila/aula-10.pdf){.mat .mat-pdf target="_blank"}
+[<i class="bi bi-easel"></i> Slides](materiais/slides/aula-09-10.html){.mat .mat-slides target="_blank"}
+:::
+
+## Três objetos, três posições
+
+Uma equipe preparou três cartões **fictícios**, A, B e C, para uma demonstração. Quer colocar os três em fila, usando cada cartão uma única vez. Um resultado é uma fila completa: ABC e BAC são resultados diferentes porque A e B trocaram de posição. Podemos listar todas as filas agrupando-as pelo primeiro cartão:
+
+| Primeiro cartão | Filas completas |
+|---|---|
+| A | ABC, ACB |
+| B | BAC, BCA |
+| C | CAB, CBA |
+
+Há seis filas. Para montar uma, a primeira posição aceita três cartões; depois de ocupar essa posição, restam dois para a segunda; a última recebe o único cartão restante. Cada sequência de escolhas produz uma fila diferente, e toda fila aparece por um único caminho. Pelo princípio multiplicativo da aula 09, a contagem é $3\cdot2\cdot1=6$. A tabela confere que não faltou nem se repetiu uma fila. Uma **permutação** desses três cartões é uma dessas ordenações de **todos** os cartões distintos, sem usar nenhum duas vezes. Escrevemos $3!=3\cdot2\cdot1=6$, lendo “três fatorial”. O sinal $!$ aqui não é pontuação de exclamação: indica um produto de inteiros decrescentes.
+
+Os cartões são os **objetos**; primeiro, segundo e terceiro são as **posições** da fila. Mesmo que A e B recebam a mesma etiqueta de categoria, continuam sendo dois cartões identificáveis se seus identificadores forem diferentes. Em contrapartida, se a pergunta for apenas “quais cartões entram na demonstração?”, e os três A, B e C já foram escolhidos, há somente o conjunto $\{A,B,C\}$. Trocar a ordem de uma lista não cria outro conjunto. Antes de multiplicar, pergunte se o resultado procurado é uma fila ou apenas o grupo de objetos.
+
+## Da árvore ao fatorial
+
+Se há quatro cartões distintos A, B, C e D para ocupar quatro posições, há quatro possibilidades para a primeira, três para a segunda, duas para a terceira e uma para a quarta. Assim, $4!=4\cdot3\cdot2\cdot1=24$ filas. Podemos conferir o total sem listar as 24: cada uma das quatro escolhas para a primeira posição deixa três cartões, que formam as seis filas da tabela anterior; os quatro grupos de seis não se cruzam porque têm primeiros cartões diferentes. Logo $4\cdot6=24$.
+
+Para $n$ objetos **distintos**, com $n$ inteiro positivo, ordenar todos sem repetição significa preencher $n$ posições: há $n$ escolhas para a primeira, $n-1$ para a segunda quando houver segunda posição, até uma para a última. Para $n\geq2$, escrevemos
+
+$$
+n!=n(n-1)(n-2)\cdots 2\cdot1.
+$$
+
+As quantidades de escolhas mudam de etapa para etapa, mas, em cada etapa, são iguais em todos os ramos que chegaram até ela: depois de usar dois objetos distintos sempre restam $n-2$, se $n\geq2$. Para $n=1$, definimos $1!=1$: um cartão ocupa sua única posição de um só modo. Retirar a primeira escolha da contagem geral deixa uma ordenação dos $n-1$ objetos restantes, o que também escreve a regra $n!=n\,(n-1)!$ para $n\geq1$, contando a ordenação vazia como uma possibilidade. Ela permite conferir $4!=4\cdot3!=4\cdot6=24$.
+
+E se não houver objeto algum? Há exatamente **uma** ordenação vazia: não colocamos nada e não há duas maneiras diferentes de fazê-lo. Por isso adotamos $0!=1$, e não zero. A convenção também mantém a regra anterior no caso $n=1$: $1!=1\cdot0!=1$. Não se deve interpretar $0!$ como um produto que começa em zero; ele representa a única maneira de ordenar o conjunto vazio.
+
+## Uma aplicação com tarefas e uma restrição
+
+Imagine três tarefas de teste de um fluxo didático de dados, **ler**, **verificar** e **registrar**, tratadas como três tarefas identificáveis. **Suponha, apenas para contar filas**, que qualquer uma possa ocupar qualquer posição. Então há $3!=6$ ordens propostas: ler–verificar–registrar, ler–registrar–verificar, verificar–ler–registrar, verificar–registrar–ler, registrar–ler–verificar e registrar–verificar–ler. Se a pergunta for só quais tarefas pertencem ao plano, sem posição nem ordem, a resposta é um único grupo com as três tarefas, não seis planos distintos.
+
+Na execução de um processo real, porém, “verificar” pode exigir que os dados já tenham sido lidos. Se impusermos **ler antes de verificar**, a hipótese de seis filas permitidas deixa de valer. Na lista acima sobrevivem ler–verificar–registrar, ler–registrar–verificar e registrar–ler–verificar: são três, porque nas outras três verificar aparece antes de ler. A restrição foi declarada para este exemplo; não concluímos que iniciar por registrar seja seguro em um sistema real. O fatorial conta todas as ordenações quando **todas** são admitidas, não garante que cada ordem funcione na prática.
+
+Até aqui cada resultado usa **todos** os objetos uma vez, e os objetos são identificáveis. Escolher apenas parte deles para preencher posições será assunto da aula 11 (arranjos); escolher um grupo sem ordem será desenvolvido na aula 12 (combinações). Não usamos nesta aula fórmula de permutação de objetos indistinguíveis. Esta é uma contagem de possibilidades inventadas, não uma probabilidade nem uma frequência observada. A ementa institucional inclui permutações e aplicações em IA na Unidade III (*Matemática Discreta para IA*, `discreta_ementa.pdf`, pp. 1–2); *Fundamentos de Matemática Elementar*, volume 5, é apenas uma indicação de nível para o curso, não fonte consultada para estes exemplos.
+
+## Fixação — resolva no caderno
+
+**Lista formativa da própria aula:** 25 min de tentativa concentrada e checagem inicial nos 5 min finais. Os objetos e as tarefas são fictícios. Não há entrega de código nem lista graduada adicional.
+
+1. Ordene os três cartões distintos A, B e C em uma fila, sem repetição. Liste as filas agrupadas pelo primeiro cartão e desenhe ou descreva os ramos de uma árvore de escolhas. Quantas folhas há? Confira pelo produto das opções em cada posição.
+2. Quatro crachás distintos, P, Q, R e S, serão postos em quatro lugares numerados da esquerda para a direita, usando todos uma vez. Quantas filas há? Indique as escolhas sucessivas e confira separando as filas pelo crachá da primeira posição. Se a pergunta fosse somente “quais quatro crachás serão usados?”, quantos grupos diferentes haveria, mantendo esses quatro fixos?
+3. Uma única ficha X ocupará a única posição de uma fila. Quantas filas existem? Em seguida, considere uma fila sem posições e sem fichas: quantas ordenações vazias existem? Escreva $1!$ e $0!$ e verifique a igualdade $1!=1\cdot0!$.
+4. Três tarefas distintas de teste, L (ler), V (verificar) e R (registrar), devem aparecer cada uma exatamente uma vez numa lista ordenada; para **este exercício**, qualquer ordem é permitida. Quantas listas há? Liste-as. Se o objetivo for apenas registrar que as três tarefas pertencem ao plano, sem ordenar, quantos conjuntos diferentes há?
+5. Use as tarefas L, V e R do item 4, mas agora imponha que L apareça **antes** de V; não há outra restrição. Quais listas do item 4 continuam admitidas? Quantas são? Explique por que $3!$ não responde diretamente à nova pergunta.

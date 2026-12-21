@@ -1,0 +1,79 @@
+---
+title: "Árvores e árvores de decisão"
+---
+
+::: {.materiais}
+[<i class="bi bi-file-earmark-pdf"></i> Apostila em PDF](materiais/apostila/aula-16.pdf){.mat .mat-pdf target="_blank"}
+[<i class="bi bi-easel"></i> Slides](materiais/slides/aula-16.html){.mat .mat-slides target="_blank"}
+:::
+
+## Quando um grafo não dá voltas
+
+Nas aulas 14 e 15, usamos o grafo simples **não orientado** e fictício dos estados I (início), C (conferência), R (revisão), F (finalização) e P (pendente):
+
+$$
+G=(V,E),\quad V=\{I,C,R,F,P\},\quad
+E=\{\{I,C\},\{I,R\},\{C,R\},\{C,F\}\}.
+$$
+
+Uma aresta como $\{I,C\}$ não tem seta. Um caminho simples passa por vértices sem repeti-los, atravessando uma aresta entre cada par consecutivo; seu comprimento é o número de arestas atravessadas. No desenho de G, I–C–R–I fecha uma volta: as três arestas existem e os vértices da volta só se repetem no início e no fim. Chamamos essa volta de **ciclo**. Além disso, P não tem nenhuma aresta, logo não há caminho de I até P. Dizemos que um grafo é **conexo** se há caminho entre quaisquer dois vértices. G não é conexo e também tem ciclo: não é árvore por dois motivos independentes.
+
+Uma **árvore**, nesta aula, é um grafo finito, simples, não orientado, **conexo e sem ciclos**. Considere retirar de G a aresta $\{I,R\}$ e o vértice isolado P, mantendo os estados restantes. Obtemos
+
+$$
+T=(V_T,E_T),\quad V_T=\{I,C,R,F\},\quad
+E_T=\{\{I,C\},\{C,R\},\{C,F\}\}.
+$$
+
+```text
+    I
+    |
+R---C---F
+```
+
+De I chegamos a R por I,C,R e a F por I,C,F; R chega a F por R,C,F. Assim, os quatro vértices estão ligados por caminhos. As três linhas se encontram em C sem fechar uma volta: para sair de um dos três vértices das pontas e voltar a ele por linhas diferentes, seria preciso uma ligação adicional. Portanto T é uma árvore. Se retirássemos somente $\{I,R\}$ de G, P continuaria isolado e o grafo ainda não seria árvore. Se, ao contrário, acrescentássemos $\{I,R\}$ a T, o ciclo I–C–R–I voltaria. A posição dos pontos no papel não importa; importam as arestas presentes.
+
+Em T, o caminho simples de I a F é I,C,F, com comprimento 2. Não há outra rota simples entre eles: tentar ir de C a R obriga a voltar a C para chegar a F, repetindo C. Em uma árvore, dois vértices têm **um único caminho simples** entre si. A existência vem da conexão. Para entender por que não pode haver dois neste caso, compare duas rotas que se separam: se voltassem a se encontrar sem repetir pontos, seus dois trechos entre a separação e o reencontro fechariam um ciclo. Essa observação também explica por que tirar uma aresta de T desconecta seus lados: não resta outra rota simples para atravessar a separação.
+
+T tem quatro vértices e três arestas: $|E_T|=3=4-1=|V_T|-1$, onde as barras contam elementos dos conjuntos. Uma árvore com apenas um vértice também é conexa (o caminho de comprimento zero liga o vértice a si próprio), não tem ciclo e possui zero arestas: $0=1-1$. Para árvores finitas com $n=|V|\geq1$, vale $|E|=n-1$. Uma maneira de entender essa contagem é retirar uma ponta da árvore com sua única aresta: os demais vértices continuam ligados e não ganham ciclos; cada retirada diminui em um tanto o número de vértices quanto o de arestas, até sobrar um vértice e nenhuma aresta. Aqui usamos essa explicação simples, não uma prova geral de métodos de busca. **A igualdade sozinha não identifica uma árvore:** G tem cinco vértices e quatro arestas, $4=5-1$, mas contém um ciclo e tem P isolado. Para decidir, verifique conexão **e** ausência de ciclos.
+
+## De caminhos a respostas
+
+Também podemos desenhar uma árvore com um **nó inicial chamado raiz** e indicar, por conveniência, o percurso da raiz para baixo com setas. Essas setas orientam a leitura; se forem apagadas, as ligações entre os nós ainda formam a árvore não orientada subjacente. Uma **árvore de decisão** usa nós internos para fazer testes, ramos de saída para indicar as respostas possíveis e **folhas** (nós sem filhos) para apresentar as saídas. Uma folha não faz outra pergunta. O percurso de um registro começa na raiz e segue o ramo que corresponde à resposta em cada teste.
+
+Suponha dois campos booleanos inventados para testar uma regra de encaminhamento de mensagens: $u$ significa “o registro tem marca urgente?” e $p$ significa “o registro tem pedido explícito?”. Cada campo vale sim ou não para cada registro deste exemplo. A regra abaixo foi **escrita para a aula**, não aprendida de mensagens reais:
+
+```text
+                         [teste u?]                 raiz
+                      sim /       \ não
+                 [teste p?]      [teste p?]          nós internos
+                sim /   \ não   sim /   \ não
+            [priorizar] [revisar] [analisar] [aguardar] folhas
+```
+
+Os nomes entre colchetes distinguem os sete nós: três testes e quatro folhas. Cada nó de teste tem **dois** ramos identificados, sim e não. Por exemplo, para $u=\text{não}$ e $p=\text{sim}$, partimos da raiz, seguimos “não” até o teste de p e depois “sim” até **analisar**. São duas arestas percorridas, portanto o caminho da raiz à folha tem comprimento 2. No desenho subjacente há sete vértices e seis arestas, e podemos chegar de qualquer nó a outro passando pela raiz ou pelo ponto de ramificação apropriado; não há volta fechada. É uma árvore mesmo que o procedimento de leitura seja indicado por setas de cima para baixo.
+
+Para conferir que a regra cobre todos os registros descritos, listamos as quatro combinações possíveis dos dois campos:
+
+| u? | p? | Rota a partir da raiz | Saída |
+|---|---|---|---|
+| sim | sim | sim, sim | priorizar |
+| sim | não | sim, não | revisar |
+| não | sim | não, sim | analisar |
+| não | não | não, não | aguardar |
+
+Como cada teste recebe exatamente uma das duas respostas e ambos os ramos estão definidos, **cada registro com os dois campos definidos segue uma única rota da raiz até uma folha**. Se faltar, por exemplo, o ramo “não” de um teste de p, um registro que chegue ali com p=não fica sem saída; desenhar um ponto no lugar não resolve a falta de um rótulo de saída. Quatro combinações não significam quatro mensagens observadas ou igualmente frequentes: são apenas possibilidades lógicas. Também não há medida de acerto aqui. Árvores de decisão podem ser usadas em classificação, mas desenhar esta regra não significa treinar um classificador de aprendizado de máquina nem demonstrar sua precisão em dados reais. A Unidade IV da ementa institucional inclui árvores e árvores de decisão (*Matemática Discreta para IA*, `discreta_ementa.pdf`, p. 2); os campos e rótulos acima são exemplos didáticos originais.
+
+## Fixação — resolva no caderno
+
+**Lista formativa: 27 min de tentativa e 5 min de conferência dentro do bloco.** Grafos abaixo são finitos, simples e não orientados, salvo quando as setas indicam somente a leitura de uma decisão. Toda situação com mensagens é inventada. Justifique no papel; não é preciso programar.
+
+1. Considere $V_A=\{A,B,C,D\}$ e $E_A=\{\{A,B\},\{B,C\},\{B,D\}\}$. Desenhe o grafo e decida se é árvore verificando conexão e ausência de ciclos. Escreva o único caminho simples de A a D e seu comprimento. Quantos vértices e arestas há?
+
+2. Considere $V_B=\{A,B,C,D\}$ e $E_B=\{\{A,B\},\{B,C\},\{C,A\}\}$. Verifique $|E_B|=|V_B|-1$. O grafo é árvore? Aponte separadamente um ciclo e um par de vértices sem caminho entre si. Por que a igualdade não decidiu a questão?
+
+3. Parta da árvore do item 1. (a) Retire $\{B,D\}$ sem retirar D: ainda é árvore? (b) Em vez disso, volte ao grafo original e acrescente $\{A,C\}$: ainda é árvore? Em cada caso, dê o motivo e verifique as quantidades de vértices e arestas. Inclua uma frase sobre o que a relação $|E|=|V|-1$ diz para a árvore original.
+
+4. Use a árvore de decisão das notas: raiz u?; no ramo u=sim, teste p? com saídas p=sim → priorizar e p=não → revisar; no ramo u=não, teste p? com saídas p=sim → analisar e p=não → aguardar. Para cada registro fictício M1:(u=sim,p=não), M2:(u=não,p=sim), M3:(u=sim,p=sim), M4:(u=não,p=não), escreva a rota de respostas, a folha e o comprimento da rota em arestas. Quantos nós internos, folhas e arestas há no desenho completo? As quatro linhas informam a precisão de um classificador treinado?
+
+5. Uma cópia **incompleta** da árvore do item 4 conserva a raiz e ambos os ramos u; no nó p? após u=sim há os dois ramos, mas no nó p? após u=não aparece somente p=sim → analisar. Todas as outras partes são iguais. Quais combinações de u e p têm folha e qual fica sem saída? Acrescente exatamente o ramo e a folha necessários para completar a mesma regra do item 4; explique por que a cópia incompleta não dá uma resposta a todo registro, mesmo que seu desenho não apresente ciclo.

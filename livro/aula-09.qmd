@@ -1,0 +1,53 @@
+---
+title: "Princípios aditivo e multiplicativo da contagem"
+---
+
+::: {.materiais}
+[<i class="bi bi-file-earmark-pdf"></i> Apostila em PDF](materiais/apostila/aula-09.pdf){.mat .mat-pdf target="_blank"}
+:::
+
+## Alternativas: cada resultado em um caso
+
+Uma equipe preparou cinco cartões **fictícios** para testar uma organização de mensagens: três têm etiqueta urgente, identificados por U1, U2 e U3, e dois têm etiqueta rotina, R1 e R2. Se a tarefa é escolher **um cartão**, há três escolhas urgentes **ou** duas escolhas de rotina. A lista completa é $\{\mathrm{U1},\mathrm{U2},\mathrm{U3},\mathrm{R1},\mathrm{R2}\}$: são $3+2=5$ resultados. Não estamos escolhendo primeiro um cartão urgente e depois um de rotina. As duas etiquetas são alternativas para a **mesma** escolha, e cada cartão tem uma única etiqueta; por isso nenhum resultado entra nas duas parcelas.
+
+Em conjuntos finitos, se $A$ reúne os resultados do primeiro caso, $B$ os do segundo e $A\cap B=\varnothing$, então $|A\cup B|=|A|+|B|$. As barras $|A|$ indicam quantos elementos há em A. A justificativa é que podemos listar todos os elementos de A e depois todos os de B sem repetir nenhum. Essa é a regra **aditiva** para alternativas disjuntas. Com três ou mais casos, podemos somar suas quantidades quando **cada resultado pertence a exatamente um caso**.
+
+A condição de não haver repetição importa. Retome as quatro mensagens fictícias da aula 05: $U=\{\mathrm{M1},\mathrm{M2},\mathrm{M3},\mathrm{M4}\}$, $A=\{\mathrm{M1},\mathrm{M2}\}$ (urgentes) e $B=\{\mathrm{M1},\mathrm{M3}\}$ (com pedido explícito). A pergunta “quantas são urgentes **ou** têm pedido?” pede $A\cup B=\{\mathrm{M1},\mathrm{M2},\mathrm{M3}\}$. Somar $2+2$ daria quatro, porque M1 está nas duas listas. Como $A\cap B=\{\mathrm{M1}\}$, retiramos a contagem extra: $|A\cup B|=|A|+|B|-|A\cap B|=2+2-1=3$. Para conjuntos finitos quaisquer, essa igualdade vale porque os elementos comuns foram contados duas vezes na soma e precisam ser descontados uma vez. Uma alternativa sem fórmula é separar os casos em “só A”, “A e B” e “só B”: aqui são $1+1+1=3$. O “ou” continua inclusivo; não apagamos M1 do resultado.
+
+## Etapas: completar uma escolha com outra
+
+Suponha agora que queremos montar **um par de atributos** para descrever um registro fictício. O primeiro campo, etiqueta, admite $E=\{\text{urgente},\text{rotina}\}$; o segundo, canal, admite $C=\{\text{e-mail},\text{chat},\text{telefone}\}$. Cada etiqueta pode acompanhar qualquer um dos três canais. Um resultado completo é um par ordenado $(e,c)$, com etiqueta na primeira posição e canal na segunda. A árvore pequena mostra as escolhas:
+
+```text
+etiqueta
+├─ urgente ─┬─ e-mail    → (urgente, e-mail)
+│           ├─ chat      → (urgente, chat)
+│           └─ telefone  → (urgente, telefone)
+└─ rotina  ─┬─ e-mail    → (rotina, e-mail)
+            ├─ chat      → (rotina, chat)
+            └─ telefone  → (rotina, telefone)
+```
+
+Uma folha é uma descrição completa, não uma mensagem observada. A primeira etapa abre dois ramos; **em cada ramo** a segunda abre três. Contando as folhas, obtemos $3+3=6$, isto é, $2\times3=6$. Este é o princípio **multiplicativo**: se há $m$ opções na primeira etapa e, para **cada** uma delas, exatamente $n$ opções na segunda, existem $m n$ resultados completos distintos, desde que cada resultado seja produzido por um único caminho. No exemplo, são os seis elementos de $E\times C$, o produto cartesiano visto na aula 06; logo $|E\times C|=|E||C|=2\times3$. Para mais etapas com número fixo de opções em cada ramo, continuamos multiplicando as quantidades de cada etapa. A regra não exige que etiquetas e canais sejam fenômenos aleatórios independentes: estamos contando possibilidades permitidas, não calculando chances.
+
+Por que $2+3=5$ não responde a essa pergunta? A soma contaria duas alternativas de etiqueta e três de canal como se uma etiqueta sozinha ou um canal sozinho fosse uma descrição completa. Aqui toda descrição precisa de **ambos** os campos. Já no primeiro exemplo, escolher um único cartão não pedia completar uma escolha com outra. Antes de calcular, escreva o que constitui um resultado e pergunte: são casos alternativos para o mesmo resultado ou etapas que formam um resultado?
+
+## Quando o segundo passo depende do primeiro
+
+Uma regra didática permite duas etiquetas, urgente e rotina, mas restringe o canal: urgente admite e-mail, chat ou telefone; rotina admite apenas e-mail. A árvore anterior teria uma folha inválida para rotina/chat e outra para rotina/telefone. Não há agora três canais **para cada** etiqueta, então $2\times3$ contaria duas descrições não permitidas. Separando pelos dois primeiros ramos, urgente fornece $1\times3=3$ pares e rotina $1\times1=1$ par. Os ramos não se sobrepõem porque a etiqueta do par é diferente. Assim, $3+1=4$ descrições: $(\text{urgente},\text{e-mail})$, $(\text{urgente},\text{chat})$, $(\text{urgente},\text{telefone})$ e $(\text{rotina},\text{e-mail})$.
+
+Em geral, quando o número de opções seguintes muda de um ramo para outro, conte as escolhas completas **dentro** de cada ramo e **some** os totais dos ramos disjuntos. Por exemplo, se uma via oferece duas opções na etapa seguinte e outra oferece três, há $2+3=5$ folhas, não $2\times3$. Se cada via inclui ainda uma etapa anterior com quantidades fixas, podemos obter produtos em cada via e somá-los: $a b+c d$, quando a primeira via tem $a$ opções seguidas de $b$ para cada uma, a segunda tem $c$ seguidas de $d$, e nenhuma descrição completa pertence às duas vias. A árvore ou listagem pequena permite conferir se cobrimos todos os resultados exatamente uma vez.
+
+Nesta aula, a **ordem dos campos** do par serve para identificar etiqueta e canal; não estamos contando maneiras de reordenar objetos nem escolhendo itens sem reposição. As fórmulas para permutações, arranjos e combinações ficam para as aulas 10–12. Os números acima contam descrições permitidas em exemplos inventados, não frequências de mensagens reais nem probabilidades de ocorrência; o cálculo de probabilidade sob hipóteses explícitas começa na aula 18.
+
+A unidade III da ementa institucional inclui o princípio fundamental da contagem e aplicações em IA (*Matemática Discreta para IA*, `discreta_ementa.pdf`, pp. 1–2). Os cartões, campos e regras aqui são exemplos didáticos originais; *Fundamentos de Matemática Elementar*, volume 5, é uma indicação de nível, não uma obra consultada para esta aula.
+
+## Fixação — resolva no caderno
+
+**Lista formativa da própria aula (25 min de tentativa concentrada, além das pausas guiadas; checagem inicial nos 5 min finais).** Use papel e, se desejar, calculadora comum. Todos os objetos abaixo são fictícios; justifique o tipo de escolha e confira por listagem ou árvore quando solicitado.
+
+1. Um filtro de teste exibirá **um** cartão entre $\{\mathrm{U1},\mathrm{U2},\mathrm{U3},\mathrm{R1},\mathrm{R2}\}$, sendo os três U urgentes e os dois R de rotina. Quantos cartões são elegíveis? Escreva os dois casos, diga por que a soma vale e liste todos os resultados.
+2. Considere $U=\{\mathrm{M1},\mathrm{M2},\mathrm{M3},\mathrm{M4}\}$, $A=\{\mathrm{M1},\mathrm{M2}\}$ e $B=\{\mathrm{M1},\mathrm{M3}\}$. Quantas mensagens satisfazem “pertence a A **ou** a B”? Liste $A\cup B$ e $A\cap B$ e explique por que $2+2$ não é a resposta.
+3. Uma descrição didática tem uma etiqueta de $\{\text{urgente},\text{rotina}\}$ **e** um canal de $\{\text{e-mail},\text{chat},\text{telefone}\}$; todas as combinações são permitidas. Quantas descrições distintas há? Faça uma árvore de dois níveis **ou** liste os pares para conferir; explique por que multiplicou.
+4. Uma regra permite exatamente duas vias para uma ficha: na via A escolhe-se uma das duas cores $\{\text{azul},\text{verde}\}$ e depois um dos dois tamanhos $\{\text{P},\text{G}\}$; na via B escolhe-se uma das três etiquetas $\{\text{revisar},\text{arquivar},\text{descartar}\}$ e não há outra escolha. O resultado completo inclui o nome da via. Quantas fichas possíveis há? Escreva a conta e liste os resultados com A ou B à frente para conferir.
+5. Um esquema de registro tem dois campos, etiqueta e canal. São permitidas as etiquetas urgente, rotina e revisar. Para urgente, admitem-se e-mail e chat; para rotina, somente e-mail; para revisar, somente chat. Quantos pares $(\text{etiqueta},\text{canal})$ são permitidos? Liste-os; explique por que $3\times2$ contaria pares indevidos e diga se o número obtido é uma contagem ou uma probabilidade.
